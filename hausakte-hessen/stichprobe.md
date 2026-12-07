@@ -1,6 +1,6 @@
 # Stichprobe Hausakte Hessen
 
-Seed 2026, 2026-12-07T21:24:10.890Z, 10 Adressen:
+Seed 2026, 2026-12-07T21:31:27.691Z, 10 Adressen:
 
 1. Tannenweg 7, Herbstein
 2. Am Goldfloß 23, Bad Endbach
@@ -45,7 +45,13 @@ Seed 2026, 2026-12-07T21:24:10.890Z, 10 Adressen:
 | Lärm | Industrie (IED-Anlagen, EU) – L_Night (22–6 Uhr), Maximum an der Fassade | 1 | 0 |
 | Lärm | Großflughafen Frankfurt (EU) – L_DEN (24 h), Maximum an der Fassade | 0 | 0 |
 | Lärm | Großflughafen Frankfurt (EU) – L_Night (22–6 Uhr), Maximum an der Fassade | 0 | 0 |
-| Solar | Solarkataster über die Gebäude-ID | 0 | 0 |
+| Solar | Eignung laut Solar-Kataster | 10 | 0 |
+| Solar | Mittlere Globalstrahlung auf der Fläche | 10 | 0 |
+| Solar | Mittlere Neigung | 8 | 0 |
+| Solar | Ausrichtung (Exposition) | 0 | 0 |
+| Solar | Modulfläche | 10 | 0 |
+| Solar | Möglicher Stromertrag | 10 | 0 |
+| Solar | Ausgewertete Grundfläche (2D) | 10 | 0 |
 
 „Gefüllt“ heißt: Der Dienst liefert einen Wert. Beim BKG-Starkregen zählt auch ein Modellwert unter 10 cm (die Karte zeigt ihn nicht farbig); mit Maximum ≥ 10 cm: außergewöhnlich 4 von 10, extrem 4 von 10.
 Auswahl: zufälliger Punkt in Hessen, daraus zufällige Hauskoordinate (max. 200) im 3-km-Quadrat; Gegenden mit dichter Bebauung sind dadurch nicht anteilig gewichtet.

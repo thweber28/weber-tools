@@ -7,7 +7,8 @@
 //
 // Ablauf: Adresspunkt (Hauskoordinaten Hessen) -> Gebäude + Flurstücke (ALKIS vereinfacht)
 // -> am Gebäude: Hochwasser HQ100/HQextrem (HLNUG), Starkregen (BKG + HLNUG),
-//    Umgebungslärm 2022 (HLNUG), Solarkataster (kein offen lizenzierter Dienst in Hessen).
+//    Umgebungslärm 2022 (HLNUG), Solar-Kataster Hessen (LEA; NICHT offen lizenziert, auf ausdrücklichen
+//    Wunsch abgefragt; abschalten mit --ohne-solar).
 
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,8 @@ import { dirname, join } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ADRESSE = 'Römerberg 23, 60311 Frankfurt am Main';
 const KE = 'kein Eintrag';
+
+const MIT_SOLAR = !process.argv.includes('--ohne-solar');
 
 // ---------------------------------------------------------------- Quellen
 const Q = {
@@ -62,10 +65,11 @@ const Q = {
     lizenzUrl: 'https://creativecommons.org/licenses/by/4.0/deed.de',
   },
   solar: {
-    name: 'Solar-Kataster Hessen',
+    name: 'Solar-Kataster Hessen (Abfrage solareignung_abfrage.php mit dem ALKIS-Gebäudeumring)',
     stelle: 'LandesEnergieAgentur Hessen GmbH (LEA) mit GPM',
     url: 'https://solar-kataster-hessen.de/appsk2/pv/',
-    lizenz: 'keine offene Lizenz – Impressum: „alle Rechte vorbehalten“; daher nicht abgefragt',
+    abfrage: 'https://solar-kataster-hessen.de/appsk2/pv/solareignung_abfrage.php',
+    lizenz: 'KEINE offene Lizenz – © LandesEnergieAgentur Hessen GmbH und GPM, „alle Rechte vorbehalten“; auf ausdrücklichen Wunsch abgefragt, nur zur eigenen Information',
     lizenzUrl: 'https://solar-kataster-hessen.de/appsk2/pv/form/impressum.html',
   },
   rechnung: {
@@ -320,6 +324,27 @@ async function laerm(pts) {
   return { quellen: LAERM_LAYER.map(([id, q, idx]) => ({ quelle: q, index: idx, wert: werte[id] ? { max: werte[id].max, punkte: werte[id].punkte } : null })), punkte: (ring.length ? ring : pts).length };
 }
 
+// Solar-Kataster Hessen: die App wertet ein Polygon aus (EPSG:25832, WKT-Koordinatenpaare).
+// Übergeben wird der Außenring des größten Teilpolygons des ALKIS-Gebäudes.
+async function solar(geb) {
+  const teil = [...geb.geom].sort((a, b) => Math.abs(ringArea(b[0])) - Math.abs(ringArea(a[0])))[0][0];
+  const body = new URLSearchParams({ coordlist_0: teil.map(([x, y]) => `${x} ${y}`).join(','), coordlist_1: '', layer: 'gesamt', flur: '5', modus: 'singleclickfinished' });
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(Q.solar.abfrage, { method: 'POST', body, headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const row = JSON.parse(await r.text()).row?.[0];
+      if (!row) throw new Error('Antwort ohne Daten');
+      const num = (v) => (v == null || Number(v) <= -96 ? null : Number(v));
+      if (num(row.flaeche2d_0) == null) return { status: `Dienst meldet Code ${row.flaeche2d_0}` };
+      return { global: num(row.global), neigung: num(row.neigung), exposition: num(row.exposition), modulflaeche: num(row.modulf_0),
+        strom: num(row.strom), eignung: row.eignung || null, flaechentyp: row.flaechentyp || null, flaeche2d: num(row.flaeche2d_0) };
+    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 1000 * (i + 1))); }
+  }
+  throw last;
+}
+
 // ---------------------------------------------------------------- Hausakte für eine Adresse
 async function hausakte(adresse) {
   const akte = { adresse, abgerufen: new Date().toISOString(), fehler: [] };
@@ -332,10 +357,11 @@ async function hausakte(adresse) {
   if (!akte.gebaeude) { akte.fehler.push('Gebäude: kein Eintrag im ALKIS am Adresspunkt'); return akte; }
   const geb = akte.gebaeude;
   const pts = samplePoints(geb.geom);
-  const [fl, hw, sr, lm] = await Promise.all([
+  const [fl, hw, sr, lm, so] = await Promise.all([
     step('Flurstücke', () => flurstuecke(geb)), step('Hochwasser', () => hochwasser(geb, pts)),
-    step('Starkregen', () => starkregen(geb, pts, akte.punkt)), step('Lärm', () => laerm(pts))]);
-  Object.assign(akte, { flurstuecke: fl, hochwasser: hw, starkregen: sr, laerm: lm });
+    step('Starkregen', () => starkregen(geb, pts, akte.punkt)), step('Lärm', () => laerm(pts)),
+    MIT_SOLAR ? step('Solar', () => solar(geb)) : undefined]);
+  Object.assign(akte, { flurstuecke: fl, hochwasser: hw, starkregen: sr, laerm: lm, solar: so });
   akte.pruefpunkte = pts.length;
   return akte;
 }
@@ -376,7 +402,15 @@ function zeilen(a) {
   z('Starkregen', 'Überflutungstiefe extremes Ereignis (hN = 100 mm/h), Maximum am Gebäude', b?.extrem ? `${de(b.extrem.max)} (${b.extrem.punkte} von ${b.punkte} Prüfpunkten mit Wert)` : null, 'cm', Q.srBkg);
   for (const q of lm?.quellen || LAERM_LAYER.map(([, quelle, index]) => ({ quelle, index, wert: null })))
     z('Lärm', `${q.quelle} – ${q.index === 'LDEN' ? 'L_DEN (24 h)' : 'L_Night (22–6 Uhr)'}, Maximum an der Fassade`, q.wert ? `${de(q.wert.max, 1)} (${q.wert.punkte} von ${lm.punkte} Fassadenpunkten mit Wert)` : null, 'dB(A)', Q.laerm, 'Berechnet in 4 m Höhe; kartiert ab 40 dB(A).');
-  z('Solar', 'Solarkataster über die Gebäude-ID', null, '–', Q.solar, 'In Hessen gibt es kein offen lizenziertes Solarkataster; das Solar-Kataster Hessen der LEA steht unter „alle Rechte vorbehalten“.');
+  const so = a.solar, ohne = !MIT_SOLAR ? 'Abfrage abgeschaltet (--ohne-solar).' : so?.status ? so.status : '';
+  const sh = 'Ausgewertet für den ganzen Gebäudeumring (Gebäude-ID oben), nicht je Dachfläche. Keine offenen Daten.';
+  z('Solar', 'Eignung laut Solar-Kataster', so?.eignung ?? null, '–', Q.solar, ohne || sh);
+  z('Solar', 'Mittlere Globalstrahlung auf der Fläche', so?.global != null ? de(so.global) : null, 'kWh/(m²·a)', Q.solar);
+  z('Solar', 'Mittlere Neigung', so?.neigung != null ? de(so.neigung) : null, '° (Grad)', Q.solar);
+  z('Solar', 'Ausrichtung (Exposition)', so?.exposition != null ? de(so.exposition) : null, '° (Grad)', Q.solar, so && so.exposition == null && !so.status ? 'Dienst liefert keinen einheitlichen Wert (Code −99), typisch bei mehreren Dachseiten.' : '');
+  z('Solar', 'Modulfläche', so?.modulflaeche != null ? de(so.modulflaeche, 1) : null, 'm²', Q.solar);
+  z('Solar', 'Möglicher Stromertrag', so?.strom != null ? de(so.strom) : null, 'kWh/a', Q.solar, so?.strom != null ? 'Summe über alle Dachseiten des Umrings, auch weniger besonnte; Rechenwert des Katasters.' : '');
+  z('Solar', 'Ausgewertete Grundfläche (2D)', so?.flaeche2d != null ? de(so.flaeche2d, 1) : null, 'm²', Q.solar);
   return Z;
 }
 
@@ -407,7 +441,7 @@ table.fl{margin-top:14px;font-size:13px}caption{text-align:left;font-weight:600;
 </style></head><body><main>
 <h1>Hausakte</h1>
 <div><strong>${esc(a.adresse)}</strong></div>
-<p class="m">Zusammengestellt ausschließlich aus offenen Daten des Landes Hessen und des Bundes · abgerufen ${esc(new Date(a.abgerufen).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' }))} · Prüfpunkte am Gebäude: ${a.pruefpunkte ?? KE} (innen sowie 2 m außerhalb des Umrings).</p>
+<p class="m">Zusammengestellt aus offenen Daten des Landes Hessen und des Bundes${MIT_SOLAR ? '; Ausnahme: Abschnitt Solar (Solar-Kataster Hessen, keine offene Lizenz, auf Wunsch abgefragt)' : ''} · abgerufen ${esc(new Date(a.abgerufen).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' }))} · Prüfpunkte am Gebäude: ${a.pruefpunkte ?? KE} (innen sowie 2 m außerhalb des Umrings).</p>
 ${a.mehrdeutig?.length ? `<div class="box">Mehrere Adresspunkte passen, verwendet wurde der erste: ${esc(a.mehrdeutig.join(' · '))}</div>` : ''}
 ${a.fehler.length ? `<div class="box">Nicht abrufbar: ${esc(a.fehler.join(' · '))}</div>` : ''}
 ${abschnitte.map((ab) => `<h2>${esc(ab)}</h2><table><thead><tr><th>Merkmal</th><th>Wert</th><th>Einheit</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>${Z.filter((z) => z.abschnitt === ab).map(t).join('')}</tbody></table>${ab === 'Flurstücke' ? flTab : ''}`).join('\n')}
@@ -465,7 +499,7 @@ async function stichprobe(n, seed) {
 }
 
 // ---------------------------------------------------------------- main
-const argv = process.argv.slice(2);
+const argv = process.argv.slice(2).filter((x) => x !== '--ohne-solar');
 if (argv[0] === '--stichprobe') {
   const n = Number(argv[1] || 10), si = argv.indexOf('--seed');
   await stichprobe(n, si > 0 ? Number(argv[si + 1]) : Date.now() % 100000);

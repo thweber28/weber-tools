@@ -1,7 +1,7 @@
 [
  {
   "adresse": "Tannenweg 7, Herbstein",
-  "abgerufen": "2026-12-07T21:21:54.067Z",
+  "abgerufen": "2026-12-07T21:30:11.056Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Tannenweg",
@@ -130,11 +130,21 @@
    ],
    "punkte": 15
   },
+  "solar": {
+   "global": 981,
+   "neigung": 27,
+   "exposition": null,
+   "modulflaeche": 139.22794052099,
+   "strom": 21853.217544175,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 123.39283899357213
+  },
   "pruefpunkte": 24
  },
  {
   "adresse": "Am Goldfloß 23, Bad Endbach",
-  "abgerufen": "2026-12-07T21:22:49.388Z",
+  "abgerufen": "2026-12-07T21:30:19.080Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Am Goldfloß",
@@ -266,11 +276,21 @@
    ],
    "punkte": 12
   },
+  "solar": {
+   "global": 878,
+   "neigung": null,
+   "exposition": null,
+   "modulflaeche": 118.04150464063,
+   "strom": 16582.470571915,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 75.52951350128316
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Hundertmorgenring 69, Mörfelden-Walldorf",
-  "abgerufen": "2026-12-07T21:23:10.305Z",
+  "abgerufen": "2026-12-07T21:30:27.477Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Hundertmorgenring",
@@ -418,11 +438,21 @@
    ],
    "punkte": 12
   },
+  "solar": {
+   "global": 824,
+   "neigung": 1,
+   "exposition": null,
+   "modulflaeche": 177.79817252826,
+   "strom": 23440.911066125,
+   "eignung": "Möglicherweise geeignet – Bitte fragen Sie Ihren Fachmann.",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 75.4536890008933
+  },
   "pruefpunkte": 19
  },
  {
   "adresse": "Viesebecker Straße 7, Volkmarsen",
-  "abgerufen": "2026-12-07T21:23:18.097Z",
+  "abgerufen": "2026-12-07T21:30:34.888Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Viesebecker Straße",
@@ -554,11 +584,21 @@
    ],
    "punkte": 14
   },
+  "solar": {
+   "global": 958,
+   "neigung": 23,
+   "exposition": null,
+   "modulflaeche": 116.24978958887,
+   "strom": 17818.767748182,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 96.11048450043643
+  },
   "pruefpunkte": 23
  },
  {
   "adresse": "Gillgarten 5, Weilrod",
-  "abgerufen": "2026-12-07T21:23:26.196Z",
+  "abgerufen": "2026-12-07T21:30:42.511Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Gillgarten",
@@ -687,11 +727,21 @@
    ],
    "punkte": 12
   },
+  "solar": {
+   "global": 876,
+   "neigung": 50,
+   "exposition": null,
+   "modulflaeche": 133.38858530031,
+   "strom": 18695.744115691,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 75.6729579973219
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Bogenstraße 40, Hanau (historisch)",
-  "abgerufen": "2026-12-07T21:23:33.526Z",
+  "abgerufen": "2026-12-07T21:30:49.919Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Bogenstraße",
@@ -829,11 +879,21 @@
    ],
    "punkte": 12
   },
+  "solar": {
+   "global": 917,
+   "neigung": 49,
+   "exposition": null,
+   "modulflaeche": 108.20980785145,
+   "strom": 15876.543007965,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 72.51917649818748
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Heinrich-Heine-Straße 41, Marburg",
-  "abgerufen": "2026-12-07T21:23:40.977Z",
+  "abgerufen": "2026-12-07T21:30:57.397Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Heinrich-Heine-Straße",
@@ -965,11 +1025,21 @@
    ],
    "punkte": 17
   },
+  "solar": {
+   "global": 891,
+   "neigung": null,
+   "exposition": null,
+   "modulflaeche": 233.36603630691,
+   "strom": 33268.662135913,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 154.8674720022206
+  },
   "pruefpunkte": 24
  },
  {
   "adresse": "Lindenweg 35, Eschwege",
-  "abgerufen": "2026-12-07T21:23:48.446Z",
+  "abgerufen": "2026-12-07T21:31:05.196Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Lindenweg",
@@ -1114,11 +1184,21 @@
    ],
    "punkte": 17
   },
+  "solar": {
+   "global": 977,
+   "neigung": 29,
+   "exposition": null,
+   "modulflaeche": 165.95450164149,
+   "strom": 25942.007696598,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 145.48210600282115
+  },
   "pruefpunkte": 26
  },
  {
   "adresse": "Wilhelm-Leuschner-Straße 43, Riedstadt",
-  "abgerufen": "2026-12-07T21:23:56.126Z",
+  "abgerufen": "2026-12-07T21:31:12.700Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Wilhelm-Leuschner-Straße",
@@ -1264,11 +1344,21 @@
    ],
    "punkte": 13
   },
+  "solar": {
+   "global": 951,
+   "neigung": 35,
+   "exposition": null,
+   "modulflaeche": 97.591095760387,
+   "strom": 14849.461130901,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 76.45308549993496
+  },
   "pruefpunkte": 20
  },
  {
   "adresse": "Beethovenstraße 69, Obertshausen",
-  "abgerufen": "2026-12-07T21:24:03.349Z",
+  "abgerufen": "2026-12-07T21:31:19.981Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Beethovenstraße",
@@ -1399,6 +1489,16 @@
     }
    ],
    "punkte": 20
+  },
+  "solar": {
+   "global": 955,
+   "neigung": 10,
+   "exposition": null,
+   "modulflaeche": 20414049191494000,
+   "strom": 3119266716460400000,
+   "eignung": "Geeignet",
+   "flaechentyp": "Dachfläche",
+   "flaeche2d": 185.69800650042006
   },
   "pruefpunkte": 27
  }
