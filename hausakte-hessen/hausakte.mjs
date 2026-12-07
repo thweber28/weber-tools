@@ -51,15 +51,8 @@ const Q = {
     name: 'Hinweiskarte Starkregengefahren (wms_starkregen, Ebenen he_tiefe_agw / he_tiefe_extrem)',
     stelle: 'Bundesamt für Kartographie und Geodäsie (BKG)',
     url: 'https://sgx.geodatenzentrum.de/wms_starkregen',
-    lizenz: '© BKG (2026), dl-de/by-2-0 – Daten verändert (Punktabfragen, Maximum gebildet)',
+    lizenz: '© BKG (2026) dl-de/by-2-0, Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_hwk_srg.pdf – Daten verändert (Punktabfragen, Maximum gebildet)',
     lizenzUrl: 'https://www.govdata.de/dl-de/by-2-0',
-  },
-  srHlnug: {
-    name: 'Starkregen-Viewer Hessen (Starkregenhinweis-Index, Vulnerabilitätsindex, Fließpfade Puffer 20 m)',
-    stelle: 'Hessisches Landesamt für Naturschutz, Umwelt und Geologie (HLNUG)',
-    url: 'https://geodienste-umwelt.hessen.de/arcgis/rest/services/klima/starkregenviewer/MapServer',
-    lizenz: 'CC BY 4.0 – „Darstellung auf der Grundlage von Daten des HLNUG“ (HLNUG-Lizenz laut Geoportal Hessen)',
-    lizenzUrl: 'https://creativecommons.org/licenses/by/4.0/deed.de',
   },
   laerm: {
     name: 'Umgebungslärmkartierung Hessen 2022 (laerm_oden)',
@@ -264,6 +257,7 @@ async function flurstuecke(geb) {
   alle.forEach((f, k) => {
     const ueb = areas[k];
     if (ueb >= 0.5) out.push({ ...f, ueberdeckung: ueb, art: 'Gebäude steht darauf' });
+    else if (ueb > 0) out.push({ ...f, ueberdeckung: ueb, art: 'Grenzlage: Überdeckung unter 0,5 m²' });
     else if (minEdgeDist(geb.geom, f.geom) <= 0.05) out.push({ ...f, ueberdeckung: ueb, art: 'Gebäude berührt die Grenze' });
   });
   out.sort((a, b) => b.ueberdeckung - a.ueberdeckung);
@@ -277,7 +271,8 @@ const KAT = { 0: 'Kategorie 0: ungeschützter Bereich', 1: 'Kategorie 1: geschü
 async function identify(url, layers, x, y) {
   const d = await getJson(qs(url + '/identify', { geometry: JSON.stringify({ x, y }), geometryType: 'esriGeometryPoint', sr: '25832', layers: `all:${layers}`,
     tolerance: '0', mapExtent: `${x - 50},${y - 50},${x + 50},${y + 50}`, imageDisplay: '100,100,96', returnGeometry: 'false', f: 'json' }));
-  return d.results || [];
+  if (d.error || !Array.isArray(d.results)) throw new Error(`Dienstfehler: ${d.error?.message || 'keine results'}`);
+  return d.results;
 }
 async function polyCount(url, layer, geb) {
   const d = await getJson(qs(`${url}/${layer}/query`, { geometry: esriPoly(geb), geometryType: 'esriGeometryPolygon', inSR: '25832', spatialRel: 'esriSpatialRelIntersects', returnCountOnly: 'true', f: 'json' }));
@@ -312,13 +307,7 @@ async function starkregen(geb, pts, pkt) {
   const res = await pool(pts, 6, async (p) => [await fi('he_tiefe_agw', p), await fi('he_tiefe_extrem', p)]);
   const agg = (i) => { const v = res.map((r) => r[i]).filter((t) => typeof t === 'number' && t >= 0); return v.length ? { max: Math.max(...v), punkte: v.length } : null; };
   const bkg = { agw: agg(0), extrem: agg(1), punkte: pts.length };
-  // HLNUG: Index je 1-km²-Rasterzelle am Adresspunkt, Fließpfad-Puffer am Gebäude
-  const ids = await identify(Q.srHlnug.url, '0,1', pkt.x, pkt.y);
-  const attr = (n) => { const r = ids.find((x) => x.layerName === n); return r ? r.attributes[n] : null; };
-  const SRI = { 1: 'schwach', 2: 'mittel', 3: 'erhöht', 4: 'hoch' }, VUL = { 1: 'nicht erhöht', 2: 'nicht erhöht', 3: 'erhöht', 4: 'stark erhöht' };
-  const sri = attr('Starkregenhinweis-Index'), vul = attr('Vulnerabilitätsindex');
-  const pfad = await polyCount(Q.srHlnug.url, 3, geb.geom);
-  return { bkg, hlnug: { sri: sri ? `${sri} (${SRI[sri] || 'Klasse laut Legende'})` : null, vul: vul ? `${vul} (${VUL[vul] || 'Klasse laut Legende'})` : null, fliesspfad: pfad } };
+  return { bkg };
 }
 const LAERM_LAYER = [
   [0, 'Straße (Auswahl PLUS)', 'LDEN'], [1, 'Straße (Auswahl PLUS)', 'LNight'], [2, 'Stadtbahn (PLUS)', 'LDEN'], [5, 'Stadtbahn (PLUS)', 'LNight'],
@@ -355,7 +344,8 @@ async function hausakte(adresse) {
 const de = (n, d = 0) => Number(n).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 function zeilen(a) {
   const Z = [];
-  const z = (abschnitt, feld, wert, einheit, quelle, hinweis = '') => Z.push({ abschnitt, feld, wert: wert ?? KE, gefuellt: wert != null && wert !== '', einheit: wert != null && wert !== '' ? einheit : '–', quelle, hinweis });
+  const z = (abschnitt, feld, wert, einheit, quelle, hinweis = '') => Z.push({ abschnitt, feld, wert: wert ?? (fehlt(abschnitt === 'Flurstücke' ? 'Flurstücke' : abschnitt) ? `${KE} (Abruf fehlgeschlagen)` : KE), fehler: wert == null && fehlt(abschnitt), gefuellt: wert != null && wert !== '', einheit: wert != null && wert !== '' ? einheit : '–', quelle, hinweis });
+  const fehlt = (ab) => (a.fehler || []).some((f) => f.startsWith(ab + ':'));
   const p = a.punkt, g = a.gebaeude, fl = a.flurstuecke, hw = a.hochwasser, sr = a.starkregen, lm = a.laerm;
   z('Adresse', 'Adresspunkt (Hauskoordinate)', p ? `${p.strasse} ${p.nr}${p.zusatz}, ${p.gemeinde} – ID ${p.id}` : null, '–', Q.hako, p?.plz ? '' : 'Postleitzahl ist in den Hauskoordinaten Hessen nicht belegt; abgeglichen wurden Straße, Hausnummer, Gemeinde.');
   z('Adresse', 'Koordinate Adresspunkt', p ? `E ${de(p.x, 2)} / N ${de(p.y, 2)}` : null, 'm (ETRS89 / UTM 32N, EPSG:25832)', Q.hako);
@@ -368,13 +358,13 @@ function zeilen(a) {
   z('Gebäude', 'Lagebezeichnung am Gebäude', g?.lage || null, '–', Q.alkis);
   z('Gebäude', 'Fläche des Gebäudeumrings (Grundriss)', g ? de(g.flaecheUmring, 1) : null, 'm²', Q.rechnung, 'aus dem ALKIS-Umring berechnet, nicht amtlich angegeben');
   z('Gebäude', 'Aktualität des Gebäudeobjekts', g?.aktualit || null, 'Datum', Q.alkis);
-  z('Flurstücke', 'Anzahl Flurstücke unter dem Gebäude', fl ? String(fl.liste.filter((f) => f.ueberdeckung >= 0.5).length) : null, 'Stück', Q.alkis, 'Überdeckung ≥ 0,5 m²; Flurstücke mit bloßer Grenzberührung stehen in der Tabelle.');
+  z('Flurstücke', 'Anzahl Flurstücke unter dem Gebäude', fl && fl.liste.some((f) => f.ueberdeckung >= 0.5) ? String(fl.liste.filter((f) => f.ueberdeckung >= 0.5).length) : null, 'Stück', Q.alkis, 'Überdeckung ≥ 0,5 m²; Flurstücke mit bloßer Grenzberührung stehen in der Tabelle.');
   const fName = (f) => `${f.gemarkung}, Flur ${f.flur}, ${f.zaehler}${f.nenner ? '/' + f.nenner : ''}`;
   const unter = fl?.liste.filter((f) => f.ueberdeckung >= 0.5) || [], grenze = fl?.liste.filter((f) => f.ueberdeckung < 0.5) || [];
   z('Flurstücke', 'Flurstücke unter dem Gebäude (Gemarkung, Flur, Nummer)', unter.length ? unter.map(fName).join('; ') : null, '–', Q.alkis);
   z('Flurstücke', 'Amtliche Fläche dieser Flurstücke', unter.length ? unter.map((f) => de(f.flaeche, 0)).join('; ') : null, 'm²', Q.alkis);
   z('Flurstücke', 'Überdeckung durch das Gebäude je Flurstück', unter.length ? unter.map((f) => de(f.ueberdeckung, 1)).join('; ') : null, 'm²', Q.rechnung, 'Rasterauszählung; Summe kann vom Umring um wenige m² abweichen.');
-  z('Flurstücke', 'Flurstücke, deren Grenze das Gebäude berührt', grenze.length ? grenze.map(fName).join('; ') : null, '–', Q.alkis, 'Gemeinsame Grenze mit dem Gebäudeumring (Abstand ≤ 5 cm), ohne Überdeckung.');
+  z('Flurstücke', 'Flurstücke, deren Grenze das Gebäude berührt', grenze.length ? grenze.map(fName).join('; ') : null, '–', Q.alkis, 'Gemeinsame Grenze mit dem Gebäudeumring (Abstand ≤ 5 cm) oder Überdeckung unter 0,5 m²; Art je Flurstück in der Tabelle.');
   const hq = (k) => hw?.tiefe?.[k];
   const einhHw = hw?.einheitGeprueft === false ? ' – Achtung: Pixelwerte passen nicht zu den Legendenklassen, Einheit cm nicht bestätigt.' : ' – Einheit cm: Pixelwerte passen zu den Legendenklassen des Dienstes.';
   z('Hochwasser', 'Gebäude in Überflutungsfläche HQ100 (mittlere Wahrscheinlichkeit)', hw ? (hw.flaeche.hq100 ? 'ja – Umring schneidet die Fläche' : null) : null, '–', Q.hwFlaeche);
@@ -384,9 +374,6 @@ function zeilen(a) {
   const b = sr?.bkg;
   z('Starkregen', 'Überflutungstiefe außergewöhnliches Ereignis (100-jährlich), Maximum am Gebäude', b?.agw ? `${de(b.agw.max)} (${b.agw.punkte} von ${b.punkte} Prüfpunkten mit Wert)` : null, 'cm', Q.srBkg, 'Modell ohne Kanalnetz und Versickerung; Werte < 10 cm zeigt die Karte nicht farbig. Werte unverändert aus dem Dienst; in Hessen liegt das außergewöhnliche Szenario stellenweise über dem extremen.');
   z('Starkregen', 'Überflutungstiefe extremes Ereignis (hN = 100 mm/h), Maximum am Gebäude', b?.extrem ? `${de(b.extrem.max)} (${b.extrem.punkte} von ${b.punkte} Prüfpunkten mit Wert)` : null, 'cm', Q.srBkg);
-  z('Starkregen', 'Starkregenhinweis-Index (1-km²-Rasterzelle)', sr?.hlnug.sri ?? null, 'Indexklasse 1–4 ohne Einheit (schwach / mittel / erhöht / hoch)', Q.srHlnug);
-  z('Starkregen', 'Vulnerabilitätsindex (1-km²-Rasterzelle)', sr?.hlnug.vul ?? null, 'Indexwert ohne Einheit (Legende: ≤ 2 nicht erhöht, 3 erhöht, 4 stark erhöht)', Q.srHlnug);
-  z('Starkregen', 'Gebäude im 20-m-Puffer eines Fließpfads', sr ? (sr.hlnug.fliesspfad ? 'ja' : null) : null, '–', Q.srHlnug);
   for (const q of lm?.quellen || LAERM_LAYER.map(([, quelle, index]) => ({ quelle, index, wert: null })))
     z('Lärm', `${q.quelle} – ${q.index === 'LDEN' ? 'L_DEN (24 h)' : 'L_Night (22–6 Uhr)'}, Maximum an der Fassade`, q.wert ? `${de(q.wert.max, 1)} (${q.wert.punkte} von ${lm.punkte} Fassadenpunkten mit Wert)` : null, 'dB(A)', Q.laerm, 'Berechnet in 4 m Höhe; kartiert ab 40 dB(A).');
   z('Solar', 'Solarkataster über die Gebäude-ID', null, '–', Q.solar, 'In Hessen gibt es kein offen lizenziertes Solarkataster; das Solar-Kataster Hessen der LEA steht unter „alle Rechte vorbehalten“.');
@@ -425,7 +412,7 @@ ${a.mehrdeutig?.length ? `<div class="box">Mehrere Adresspunkte passen, verwende
 ${a.fehler.length ? `<div class="box">Nicht abrufbar: ${esc(a.fehler.join(' · '))}</div>` : ''}
 ${abschnitte.map((ab) => `<h2>${esc(ab)}</h2><table><thead><tr><th>Merkmal</th><th>Wert</th><th>Einheit</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>${Z.filter((z) => z.abschnitt === ab).map(t).join('')}</tbody></table>${ab === 'Flurstücke' ? flTab : ''}`).join('\n')}
 <h2>Lesehinweise</h2>
-<div class="box"><p><strong>Einheiten:</strong> Hochwasser (HLNUG) und Starkregen (BKG) stammen aus verschiedenen Modellen mit eigenen Klassengrenzen. Beide liefern Wassertiefen in Zentimetern; die HLNUG-Klassen sind 1–50 / 51–100 / 101–200 / 201–400 / über 400 cm, die BKG-Klassen &lt; 10 / 10–30 / 30–50 / 50–100 / 100–200 / 200–400 / ≥ 400 cm. Der Starkregenhinweis-Index des HLNUG ist eine Indexklasse ohne Einheit für eine Fläche von 1 km². Lärmwerte sind A-bewertete Pegel in dB(A).</p>
+<div class="box"><p><strong>Einheiten:</strong> Hochwasser (HLNUG) und Starkregen (BKG) stammen aus verschiedenen Modellen mit eigenen Klassengrenzen. Beide liefern Wassertiefen in Zentimetern; die HLNUG-Klassen sind 1–50 / 51–100 / 101–200 / 201–400 / über 400 cm, die BKG-Klassen &lt; 10 / 10–30 / 30–50 / 50–100 / 100–200 / 200–400 / ≥ 400 cm. Lärmwerte sind A-bewertete Pegel in dB(A).</p>
 <p><strong>„${KE}“</strong> heißt: Der Dienst liefert an dieser Stelle keinen Wert. Daraus folgt keine Aussage über eine fehlende Gefährdung. Die Lärmkartierung 2022 des HLNUG erfasst nur ausgewählte Straßen, Stadtbahnen, IED-Anlagen und den Flughafen Frankfurt; Hauptverkehrsstraßen in Ballungsräumen kartieren die Städte, Schienenwege des Bundes das Eisenbahn-Bundesamt.</p>
 <p><strong>Hochwasser:</strong> Die Gefahrenkarten des HLNUG zeigen Überflutungshöhen nur innerhalb potenzieller Überschwemmungsgebiete der berechneten Gewässer. Kategorien 1 und 2 beschreiben Bereiche hinter Verwallungen oder Deichen.</p>
 <p><strong>Nicht enthalten:</strong> Angaben, die nicht in den offenen Daten stehen, etwa Baujahr oder Eigentum.</p></div>
@@ -433,7 +420,7 @@ ${abschnitte.map((ab) => `<h2>${esc(ab)}</h2><table><thead><tr><th>Merkmal</th><
 }
 
 // ---------------------------------------------------------------- Selbstprüfung der Ausgabe
-const VERBOTEN = [/gutachten/i, /verkehrswert/i, /hochwasserfrei/i, /\bsicher/i, /€|\beuro\b|\bEUR\b/i, /wohnfl/i];
+const VERBOTEN = [/gutachten/i, /verkehrswert/i, /hochwasserfrei/i, /sicher/i, /€|\beuro\b|\bEUR\b/i, /wohnfl/i];
 function pruefeText(s) { const t = s.replace(/<[^>]+>/g, ' '); return VERBOTEN.filter((r) => r.test(t)).map(String); }
 
 // ---------------------------------------------------------------- Stichprobe
@@ -465,10 +452,13 @@ async function stichprobe(n, seed) {
     console.log(ak.fehler?.length ? `Hinweise: ${ak.fehler.join(' | ')}` : 'ok');
   }
   const liste = akten.map((a) => zeilen({ fehler: [], ...a }));
-  const felder = liste[0].map((z) => `${z.abschnitt} | ${z.feld}`);
-  const zaehl = felder.map((f, i) => ({ zeile: f, gefuellt: liste.filter((Z) => Z[i].gefuellt).length }));
+  const zaehl = liste[0].map((z0, i) => ({ abschnitt: z0.abschnitt, feld: z0.feld, gefuellt: liste.filter((Z) => Z[i].gefuellt).length, fehler: liste.filter((Z) => Z[i].fehler).length }));
+  const sr10 = (k) => akten.filter((a) => a.starkregen?.bkg?.[k]?.max >= 10).length;
   const md = [`# Stichprobe Hausakte Hessen`, ``, `Seed ${seed}, ${new Date().toISOString()}, ${adressen.length} Adressen:`, ``, ...adressen.map((a, i) => `${i + 1}. ${a}`), ``,
-    `| Zeile der Akte | gefüllt (von ${adressen.length}) |`, `|---|---:|`, ...zaehl.map((z) => `| ${z.zeile} | ${z.gefuellt} |`), ``].join('\n');
+    `| Abschnitt | Zeile der Akte | gefüllt (von ${adressen.length}) | davon Abruf fehlgeschlagen |`, `|---|---|---:|---:|`, ...zaehl.map((z) => `| ${z.abschnitt} | ${z.feld} | ${z.gefuellt} | ${z.fehler} |`), ``,
+    `„Gefüllt“ heißt: Der Dienst liefert einen Wert. Beim BKG-Starkregen zählt auch ein Modellwert unter 10 cm (die Karte zeigt ihn nicht farbig); mit Maximum ≥ 10 cm: außergewöhnlich ${sr10('agw')} von ${adressen.length}, extrem ${sr10('extrem')} von ${adressen.length}.`,
+    `Auswahl: zufälliger Punkt in Hessen, daraus zufällige Hauskoordinate (max. 200) im 3-km-Quadrat; Gegenden mit dichter Bebauung sind dadurch nicht anteilig gewichtet.`, ``].join('\n');
+  const wv = pruefeText(md); if (wv.length) throw new Error('stichprobe.md enthält unzulässige Wörter: ' + wv);
   await writeFile(join(HERE, 'stichprobe.md'), md);
   await writeFile(join(HERE, 'stichprobe.json'), JSON.stringify(akten.map((a) => ({ ...a, gebaeude: a.gebaeude ? { ...a.gebaeude, geom: undefined } : a.gebaeude })), null, 1));
   console.log('\n' + md);
@@ -485,7 +475,7 @@ if (argv[0] === '--stichprobe') {
   const a = await hausakte(adresse);
   const out = html(a);
   const v = pruefeText(out);
-  if (v.length) { console.error('Ausgabe enthält unzulässige Wörter:', v); process.exitCode = 2; }
+  if (v.length) { console.error('Ausgabe enthält unzulässige Wörter, hausakte.html wird nicht geschrieben:', v); process.exit(2); }
   await writeFile(join(HERE, 'hausakte.html'), out);
   for (const z of zeilen(a)) console.log(`${z.gefuellt ? '●' : '○'} ${z.abschnitt} – ${z.feld}: ${z.wert}${z.gefuellt && z.einheit !== '–' ? ' ' + z.einheit : ''}`);
   if (a.fehler.length) console.log('Hinweise:', a.fehler.join(' | '));

@@ -1,7 +1,7 @@
 [
  {
   "adresse": "Tannenweg 7, Herbstein",
-  "abgerufen": "2026-12-07T21:13:15.702Z",
+  "abgerufen": "2026-12-07T21:21:54.067Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Tannenweg",
@@ -80,11 +80,6 @@
      "punkte": 8
     },
     "punkte": 24
-   },
-   "hlnug": {
-    "sri": "2 (mittel)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -139,7 +134,7 @@
  },
  {
   "adresse": "Am Goldfloß 23, Bad Endbach",
-  "abgerufen": "2026-12-07T21:13:23.704Z",
+  "abgerufen": "2026-12-07T21:22:49.388Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Am Goldfloß",
@@ -218,11 +213,6 @@
      "punkte": 12
     },
     "punkte": 21
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -280,7 +270,7 @@
  },
  {
   "adresse": "Hundertmorgenring 69, Mörfelden-Walldorf",
-  "abgerufen": "2026-12-07T21:13:31.338Z",
+  "abgerufen": "2026-12-07T21:23:10.305Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Hundertmorgenring",
@@ -375,11 +365,6 @@
      "punkte": 6
     },
     "punkte": 19
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -437,7 +422,7 @@
  },
  {
   "adresse": "Viesebecker Straße 7, Volkmarsen",
-  "abgerufen": "2026-12-07T21:13:38.911Z",
+  "abgerufen": "2026-12-07T21:23:18.097Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Viesebecker Straße",
@@ -516,11 +501,6 @@
      "punkte": 6
     },
     "punkte": 23
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 2
    }
   },
   "laerm": {
@@ -578,7 +558,7 @@
  },
  {
   "adresse": "Gillgarten 5, Weilrod",
-  "abgerufen": "2026-12-07T21:13:46.799Z",
+  "abgerufen": "2026-12-07T21:23:26.196Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Gillgarten",
@@ -657,11 +637,6 @@
      "punkte": 10
     },
     "punkte": 21
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -716,7 +691,7 @@
  },
  {
   "adresse": "Bogenstraße 40, Hanau (historisch)",
-  "abgerufen": "2026-12-07T21:13:54.571Z",
+  "abgerufen": "2026-12-07T21:23:33.526Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Bogenstraße",
@@ -795,11 +770,6 @@
      "punkte": 11
     },
     "punkte": 21
-   },
-   "hlnug": {
-    "sri": "3 (erhöht)",
-    "vul": "4 (stark erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -863,7 +833,7 @@
  },
  {
   "adresse": "Heinrich-Heine-Straße 41, Marburg",
-  "abgerufen": "2026-12-07T21:14:01.414Z",
+  "abgerufen": "2026-12-07T21:23:40.977Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Heinrich-Heine-Straße",
@@ -942,11 +912,6 @@
      "punkte": 15
     },
     "punkte": 24
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -1004,7 +969,7 @@
  },
  {
   "adresse": "Lindenweg 35, Eschwege",
-  "abgerufen": "2026-12-07T21:14:09.235Z",
+  "abgerufen": "2026-12-07T21:23:48.446Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Lindenweg",
@@ -1099,11 +1064,6 @@
      "punkte": 14
     },
     "punkte": 26
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -1158,7 +1118,7 @@
  },
  {
   "adresse": "Wilhelm-Leuschner-Straße 43, Riedstadt",
-  "abgerufen": "2026-12-07T21:14:17.209Z",
+  "abgerufen": "2026-12-07T21:23:56.126Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Wilhelm-Leuschner-Straße",
@@ -1251,11 +1211,6 @@
      "punkte": 11
     },
     "punkte": 20
-   },
-   "hlnug": {
-    "sri": "3 (erhöht)",
-    "vul": "2 (nicht erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
@@ -1313,7 +1268,7 @@
  },
  {
   "adresse": "Beethovenstraße 69, Obertshausen",
-  "abgerufen": "2026-12-07T21:14:25.290Z",
+  "abgerufen": "2026-12-07T21:24:03.349Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Beethovenstraße",
@@ -1392,11 +1347,6 @@
      "punkte": 16
     },
     "punkte": 27
-   },
-   "hlnug": {
-    "sri": "4 (hoch)",
-    "vul": "3 (erhöht)",
-    "fliesspfad": 0
    }
   },
   "laerm": {
