@@ -1,0 +1,1455 @@
+[
+ {
+  "adresse": "Tannenweg 7, Herbstein",
+  "abgerufen": "2026-12-07T21:13:15.702Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Tannenweg",
+   "nr": "7",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Herbstein"
+  },
+  "punkt": {
+   "id": "DEHE060600002Exg",
+   "strasse": "Tannenweg",
+   "nr": "7",
+   "zusatz": "",
+   "gemeinde": "Herbstein",
+   "ags": "06535008",
+   "qual": "A",
+   "plz": "",
+   "x": 529034.071551,
+   "y": 5597239.767207
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE060600002ExfBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Tannenweg 7",
+   "rellage": "",
+   "aktualit": "2009-12-21",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 123.39283899497241
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "062791001001070001__",
+     "gemarkung": "Steinfurt",
+     "gemaschl": "062791",
+     "flur": "1",
+     "zaehler": "107",
+     "nenner": "1",
+     "flaeche": "1119.0000",
+     "lage": "Tannenweg 7",
+     "nutzung": "",
+     "gemeinde": "Herbstein",
+     "kreis": "Vogelsberg",
+     "aktualit": "2009-12-21",
+     "ueberdeckung": 123.5,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 24,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 16,
+     "punkte": 8
+    },
+    "extrem": {
+     "max": 16,
+     "punkte": 8
+    },
+    "punkte": 24
+   },
+   "hlnug": {
+    "sri": "2 (mittel)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 41.18,
+      "punkte": 1
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 15
+  },
+  "pruefpunkte": 24
+ },
+ {
+  "adresse": "Am Goldfloß 23, Bad Endbach",
+  "abgerufen": "2026-12-07T21:13:23.704Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Am Goldfloß",
+   "nr": "23",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Bad Endbach"
+  },
+  "punkt": {
+   "id": "DEHE062100005NjD",
+   "strasse": "Am Goldfloß",
+   "nr": "23",
+   "zusatz": "",
+   "gemeinde": "Bad Endbach",
+   "ags": "06534003",
+   "qual": "A",
+   "plz": "",
+   "x": 462570.063011,
+   "y": 5623192.101726
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE062100005NjCBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Am Goldfloß 23",
+   "rellage": "",
+   "aktualit": "2009-09-08",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 75.52951350119474
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "062505015002660001__",
+     "gemarkung": "Hartenrod",
+     "gemaschl": "062505",
+     "flur": "15",
+     "zaehler": "266",
+     "nenner": "1",
+     "flaeche": "724.0000",
+     "lage": "Am Goldfloß 23",
+     "nutzung": "",
+     "gemeinde": "Bad Endbach",
+     "kreis": "Marburg-Biedenkopf",
+     "aktualit": "2009-09-08",
+     "ueberdeckung": 76,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 21,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 6,
+     "punkte": 12
+    },
+    "extrem": {
+     "max": 5,
+     "punkte": 12
+    },
+    "punkte": 21
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 52.389999,
+      "punkte": 11
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 43.259998,
+      "punkte": 7
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 12
+  },
+  "pruefpunkte": 21
+ },
+ {
+  "adresse": "Hundertmorgenring 69, Mörfelden-Walldorf",
+  "abgerufen": "2026-12-07T21:13:31.338Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Hundertmorgenring",
+   "nr": "69",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Mörfelden-Walldorf"
+  },
+  "punkt": {
+   "id": "DEHE06120000mlHi",
+   "strasse": "Hundertmorgenring",
+   "nr": "69",
+   "zusatz": "",
+   "gemeinde": "Mörfelden-Walldorf",
+   "ags": "06433008",
+   "qual": "A",
+   "plz": "",
+   "x": 470551.420824,
+   "y": 5539302.212422
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06120000mlHhBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Hundertmorgenring 69",
+   "rellage": "",
+   "aktualit": "2009-10-30",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 75.4536890006857
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "060042008004630002__",
+     "gemarkung": "Walldorf",
+     "gemaschl": "060042",
+     "flur": "8",
+     "zaehler": "463",
+     "nenner": "2",
+     "flaeche": "406.0000",
+     "lage": "Hundertmorgenring 69",
+     "nutzung": "",
+     "gemeinde": "Mörfelden-Walldorf",
+     "kreis": "Groß-Gerau",
+     "aktualit": "2010-12-16",
+     "ueberdeckung": 75.25,
+     "art": "Gebäude steht darauf"
+    },
+    {
+     "kennz": "060042008004630001__",
+     "gemarkung": "Walldorf",
+     "gemaschl": "060042",
+     "flur": "8",
+     "zaehler": "463",
+     "nenner": "1",
+     "flaeche": "601.0000",
+     "lage": "Hundertmorgenring 67A",
+     "nutzung": "",
+     "gemeinde": "Mörfelden-Walldorf",
+     "kreis": "Groß-Gerau",
+     "aktualit": "2025-04-08",
+     "ueberdeckung": 0,
+     "art": "Gebäude berührt die Grenze"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 19,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 18,
+     "punkte": 6
+    },
+    "extrem": {
+     "max": 18,
+     "punkte": 6
+    },
+    "punkte": 19
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 68.160004,
+      "punkte": 8
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 60.950001,
+      "punkte": 8
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 12
+  },
+  "pruefpunkte": 19
+ },
+ {
+  "adresse": "Viesebecker Straße 7, Volkmarsen",
+  "abgerufen": "2026-12-07T21:13:38.911Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Viesebecker Straße",
+   "nr": "7",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Volkmarsen"
+  },
+  "punkt": {
+   "id": "DEHE06180000A6S8",
+   "strasse": "Viesebecker Straße",
+   "nr": "7",
+   "zusatz": "",
+   "gemeinde": "Volkmarsen",
+   "ags": "06635020",
+   "qual": "A",
+   "plz": "",
+   "x": 508305.118812,
+   "y": 5690950.266601
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06180000A6S7BL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Viesebecker Straße 7",
+   "rellage": "",
+   "aktualit": "2009-09-14",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 96.11048450088128
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "061762004001130027__",
+     "gemarkung": "Lütersheim",
+     "gemaschl": "061762",
+     "flur": "4",
+     "zaehler": "113",
+     "nenner": "27",
+     "flaeche": "1249.0000",
+     "lage": "Viesebecker Straße 7",
+     "nutzung": "",
+     "gemeinde": "Volkmarsen",
+     "kreis": "Waldeck-Frankenberg",
+     "aktualit": "2021-05-06",
+     "ueberdeckung": 96.0625,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 23,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 4,
+     "punkte": 6
+    },
+    "extrem": {
+     "max": 3,
+     "punkte": 6
+    },
+    "punkte": 23
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 2
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 63.610001,
+      "punkte": 7
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 54.310001,
+      "punkte": 7
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 14
+  },
+  "pruefpunkte": 23
+ },
+ {
+  "adresse": "Gillgarten 5, Weilrod",
+  "abgerufen": "2026-12-07T21:13:46.799Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Gillgarten",
+   "nr": "5",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Weilrod"
+  },
+  "punkt": {
+   "id": "DEHE06200000IbDI",
+   "strasse": "Gillgarten",
+   "nr": "5",
+   "zusatz": "",
+   "gemeinde": "Weilrod",
+   "ags": "06434013",
+   "qual": "A",
+   "plz": "",
+   "x": 455919.827896,
+   "y": 5576700.442316
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06200000IbDHBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Gillgarten 5",
+   "rellage": "",
+   "aktualit": "2009-10-27",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 75.67295799707063
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "06083300500099______",
+     "gemarkung": "Rod a. d. Weil",
+     "gemaschl": "060833",
+     "flur": "5",
+     "zaehler": "99",
+     "nenner": "",
+     "flaeche": "634.0000",
+     "lage": "Gillgarten 5",
+     "nutzung": "",
+     "gemeinde": "Weilrod",
+     "kreis": "Hochtaunus",
+     "aktualit": "2025-01-15",
+     "ueberdeckung": 75.625,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 21,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 2,
+     "punkte": 10
+    },
+    "extrem": {
+     "max": 2,
+     "punkte": 10
+    },
+    "punkte": 21
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 48.209999,
+      "punkte": 6
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 12
+  },
+  "pruefpunkte": 21
+ },
+ {
+  "adresse": "Bogenstraße 40, Hanau (historisch)",
+  "abgerufen": "2026-12-07T21:13:54.571Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Bogenstraße",
+   "nr": "40",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Hanau (historisch)"
+  },
+  "punkt": {
+   "id": "DEHE05970000jBKa",
+   "strasse": "Bogenstraße",
+   "nr": "40",
+   "zusatz": "",
+   "gemeinde": "Hanau (historisch)",
+   "ags": "06435014",
+   "qual": "A",
+   "plz": "",
+   "x": 497282.11256,
+   "y": 5552420.024666
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE05970000jBK9BL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Bogenstraße 40",
+   "rellage": "",
+   "aktualit": "2009-12-17",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 72.51917649782263
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "061028001000680026__",
+     "gemarkung": "Wolfgang",
+     "gemaschl": "061028",
+     "flur": "1",
+     "zaehler": "68",
+     "nenner": "26",
+     "flaeche": "913.0000",
+     "lage": "Bogenstraße 40",
+     "nutzung": "",
+     "gemeinde": "Hanau",
+     "kreis": "Kreisfreie Stadt Hanau",
+     "aktualit": "2026-01-05",
+     "ueberdeckung": 72.625,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 21,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 2,
+     "punkte": 11
+    },
+    "extrem": {
+     "max": 2,
+     "punkte": 11
+    },
+    "punkte": 21
+   },
+   "hlnug": {
+    "sri": "3 (erhöht)",
+    "vul": "4 (stark erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 66.940002,
+      "punkte": 12
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 58.889999,
+      "punkte": 12
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": {
+      "max": 54.52,
+      "punkte": 12
+     }
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": {
+      "max": 48.459999,
+      "punkte": 12
+     }
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 12
+  },
+  "pruefpunkte": 21
+ },
+ {
+  "adresse": "Heinrich-Heine-Straße 41, Marburg",
+  "abgerufen": "2026-12-07T21:14:01.414Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Heinrich-Heine-Straße",
+   "nr": "41",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Marburg"
+  },
+  "punkt": {
+   "id": "DEHE06210000Ejm8",
+   "strasse": "Heinrich-Heine-Straße",
+   "nr": "41",
+   "zusatz": "",
+   "gemeinde": "Marburg",
+   "ags": "06534014",
+   "qual": "A",
+   "plz": "",
+   "x": 484576.431251,
+   "y": 5629308.417721
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06210000Ejm7BL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Heinrich-Heine-Straße 41",
+   "rellage": "",
+   "aktualit": "2009-09-16",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 154.86747200228274
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "06262605400034______",
+     "gemarkung": "Marburg",
+     "gemaschl": "062626",
+     "flur": "54",
+     "zaehler": "34",
+     "nenner": "",
+     "flaeche": "1255.0000",
+     "lage": "Heinrich-Heine-Straße 41",
+     "nutzung": "",
+     "gemeinde": "Marburg",
+     "kreis": "Marburg-Biedenkopf",
+     "aktualit": "2011-09-08",
+     "ueberdeckung": 154.6875,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 24,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 35,
+     "punkte": 15
+    },
+    "extrem": {
+     "max": 26,
+     "punkte": 15
+    },
+    "punkte": 24
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 57.540001,
+      "punkte": 17
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 49.299999,
+      "punkte": 14
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 17
+  },
+  "pruefpunkte": 24
+ },
+ {
+  "adresse": "Lindenweg 35, Eschwege",
+  "abgerufen": "2026-12-07T21:14:09.235Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Lindenweg",
+   "nr": "35",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Eschwege"
+  },
+  "punkt": {
+   "id": "DEHE06150000bXQT",
+   "strasse": "Lindenweg",
+   "nr": "35",
+   "zusatz": "",
+   "gemeinde": "Eschwege",
+   "ags": "06636003",
+   "qual": "A",
+   "plz": "",
+   "x": 571714.670619,
+   "y": 5671037.444842
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06150000bXQSBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Lindenweg 35",
+   "rellage": "",
+   "aktualit": "2009-08-06",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 145.48210600297898
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "062196009000150155__",
+     "gemarkung": "Niederhone",
+     "gemaschl": "062196",
+     "flur": "9",
+     "zaehler": "15",
+     "nenner": "155",
+     "flaeche": "2020.0000",
+     "lage": "Lindenweg 35",
+     "nutzung": "",
+     "gemeinde": "Eschwege",
+     "kreis": "Werra-Meißner",
+     "aktualit": "2012-08-14",
+     "ueberdeckung": 145.75,
+     "art": "Gebäude steht darauf"
+    },
+    {
+     "kennz": "062196009000150189__",
+     "gemarkung": "Niederhone",
+     "gemaschl": "062196",
+     "flur": "9",
+     "zaehler": "15",
+     "nenner": "189",
+     "flaeche": "1694.0000",
+     "lage": "Lindenweg 31, 33",
+     "nutzung": "",
+     "gemeinde": "Eschwege",
+     "kreis": "Werra-Meißner",
+     "aktualit": "2022-07-28",
+     "ueberdeckung": 0,
+     "art": "Gebäude berührt die Grenze"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 26,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 9,
+     "punkte": 14
+    },
+    "extrem": {
+     "max": 7,
+     "punkte": 14
+    },
+    "punkte": 26
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 45.060001,
+      "punkte": 9
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 17
+  },
+  "pruefpunkte": 26
+ },
+ {
+  "adresse": "Wilhelm-Leuschner-Straße 43, Riedstadt",
+  "abgerufen": "2026-12-07T21:14:17.209Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Wilhelm-Leuschner-Straße",
+   "nr": "43",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Riedstadt"
+  },
+  "punkt": {
+   "id": "DEHE06120000kjbK",
+   "strasse": "Wilhelm-Leuschner-Straße",
+   "nr": "43",
+   "zusatz": "",
+   "gemeinde": "Riedstadt",
+   "ags": "06433011",
+   "qual": "A",
+   "plz": "",
+   "x": 461485.622472,
+   "y": 5520673.434752
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE06120000kjbJBL",
+   "art": "Gebäude",
+   "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+   "name": "",
+   "geschosse": "",
+   "lage": "Wilhelm-Leuschner-Straße 43",
+   "rellage": "",
+   "aktualit": "2009-10-30",
+   "gfk": "31001_2000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 76.45308549981564
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "060021001001500003__",
+     "gemarkung": "Erfelden",
+     "gemaschl": "060021",
+     "flur": "1",
+     "zaehler": "150",
+     "nenner": "3",
+     "flaeche": "2583.0000",
+     "lage": "Wilhelm-Leuschner-Straße 43",
+     "nutzung": "",
+     "gemeinde": "Riedstadt",
+     "kreis": "Groß-Gerau",
+     "aktualit": "2025-04-24",
+     "ueberdeckung": 76.5,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 1,
+    "hqex": 1
+   },
+   "tiefe": {
+    "hq100": {
+     "max": 138,
+     "punkte": 20,
+     "kat": [
+      "Kategorie 2: geschützt hinter Hochwasserschutzdeichen"
+     ],
+     "klasse": "101–200 cm"
+    },
+    "hqex": {
+     "max": 274,
+     "punkte": 20,
+     "kat": [
+      "Kategorie 0: ungeschützter Bereich"
+     ],
+     "klasse": "201–400 cm"
+    }
+   },
+   "punkte": 20,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 22,
+     "punkte": 11
+    },
+    "extrem": {
+     "max": 21,
+     "punkte": 11
+    },
+    "punkte": 20
+   },
+   "hlnug": {
+    "sri": "3 (erhöht)",
+    "vul": "2 (nicht erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 63.720001,
+      "punkte": 7
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 54.02,
+      "punkte": 7
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 13
+  },
+  "pruefpunkte": 20
+ },
+ {
+  "adresse": "Beethovenstraße 69, Obertshausen",
+  "abgerufen": "2026-12-07T21:14:25.290Z",
+  "fehler": [],
+  "eingabe": {
+   "strasse": "Beethovenstraße",
+   "nr": "69",
+   "zusatz": "",
+   "plz": "",
+   "ort": "Obertshausen"
+  },
+  "punkt": {
+   "id": "DEHE061200010BHJ",
+   "strasse": "Beethovenstraße",
+   "nr": "69",
+   "zusatz": "",
+   "gemeinde": "Obertshausen",
+   "ags": "06438010",
+   "qual": "A",
+   "plz": "",
+   "x": 488137.953734,
+   "y": 5546190.195926
+  },
+  "mehrdeutig": [],
+  "gebaeude": {
+   "oid": "DEHE061200010BHIBL",
+   "art": "Gebäude",
+   "funktion": "Wohngebäude",
+   "name": "",
+   "geschosse": "",
+   "lage": "Beethovenstraße 69",
+   "rellage": "",
+   "aktualit": "2009-11-17",
+   "gfk": "31001_1000",
+   "auswahl": "Adresspunkt liegt im Gebäude, Lagebezeichnung des Gebäudes nennt die Adresse",
+   "flaecheUmring": 185.69800650002435
+  },
+  "flurstuecke": {
+   "liste": [
+    {
+     "kennz": "060750002012520001__",
+     "gemarkung": "Obertshausen",
+     "gemaschl": "060750",
+     "flur": "2",
+     "zaehler": "1252",
+     "nenner": "1",
+     "flaeche": "3263.0000",
+     "lage": "Beethovenstraße 69, 71, 73",
+     "nutzung": "",
+     "gemeinde": "Obertshausen",
+     "kreis": "Offenbach",
+     "aktualit": "2025-09-16",
+     "ueberdeckung": 185.6875,
+     "art": "Gebäude steht darauf"
+    }
+   ],
+   "raster": 0.25
+  },
+  "hochwasser": {
+   "flaeche": {
+    "hq100": 0,
+    "hqex": 0
+   },
+   "tiefe": {
+    "hq100": null,
+    "hqex": null
+   },
+   "punkte": 27,
+   "einheitGeprueft": true
+  },
+  "starkregen": {
+   "bkg": {
+    "agw": {
+     "max": 5,
+     "punkte": 16
+    },
+    "extrem": {
+     "max": 5,
+     "punkte": 16
+    },
+    "punkte": 27
+   },
+   "hlnug": {
+    "sri": "4 (hoch)",
+    "vul": "3 (erhöht)",
+    "fliesspfad": 0
+   }
+  },
+  "laerm": {
+   "quellen": [
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LDEN",
+     "wert": {
+      "max": 62.650002,
+      "punkte": 9
+     }
+    },
+    {
+     "quelle": "Straße (Auswahl PLUS)",
+     "index": "LNight",
+     "wert": {
+      "max": 55.360001,
+      "punkte": 9
+     }
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Stadtbahn (PLUS)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Industrie (IED-Anlagen, EU)",
+     "index": "LNight",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LDEN",
+     "wert": null
+    },
+    {
+     "quelle": "Großflughafen Frankfurt (EU)",
+     "index": "LNight",
+     "wert": null
+    }
+   ],
+   "punkte": 20
+  },
+  "pruefpunkte": 27
+ }
+]
