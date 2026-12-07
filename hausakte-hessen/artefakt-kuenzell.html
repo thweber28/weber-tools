@@ -11,10 +11,12 @@ th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid
 tbody th{font-weight:500;width:26%}td.w{font-weight:600;width:26%}tr.leer td.w{color:var(--leer);font-weight:400;font-style:italic}.h{font-weight:400;color:var(--mute);font-size:12.5px;margin-top:3px}
 td:nth-child(3){width:12%;font-size:13px}td:nth-child(4),td:nth-child(5){font-size:12.5px}.n{text-align:right;font-variant-numeric:tabular-nums}
 table.fl{margin-top:14px;font-size:13px}caption{text-align:left;font-weight:600;padding:6px 0}.box{background:#fff;border:1px solid var(--line);padding:12px 14px;margin-top:14px;font-size:13.5px}
-@media print{body{background:#fff}a{color:inherit;text-decoration:none}}
+#app{margin:10px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#app button{font:inherit;font-size:14px;padding:9px 16px;min-height:40px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;cursor:pointer}#app button:focus-visible{outline:3px solid #9cc3ea;outline-offset:2px}#app:empty{display:none}
+@media print{body{background:#fff}a{color:inherit;text-decoration:none}#app{display:none}}
 </style></head><body><main>
 <h1>Hausakte</h1>
 <div><strong>Weyherser Weg 44, 36093 Künzell</strong></div>
+<div id="app" class="m"></div>
 <p class="m">Zusammengestellt aus offenen Daten des Landes Hessen, der Kreise und des Bundes; Bebauungsplan-Werte als OCR-Lesung, ungeprüft; Ausnahme: Abschnitt Solar (Solar-Kataster Hessen, keine offene Lizenz, auf Wunsch abgefragt) · abgerufen 7.12.2026, 23:40:25 · Prüfpunkte am Gebäude: 29 (innen sowie 2 m außerhalb des Umrings).</p>
 
 
@@ -40,4 +42,29 @@ table.fl{margin-top:14px;font-size:13px}caption{text-align:left;font-weight:600;
 <p><strong>„kein Eintrag“</strong> heißt: Der Dienst liefert an dieser Stelle keinen Wert. Daraus folgt keine Aussage über eine fehlende Gefährdung. Die Lärmkartierung 2022 des HLNUG erfasst nur ausgewählte Straßen, Stadtbahnen, IED-Anlagen und den Flughafen Frankfurt; Hauptverkehrsstraßen in Ballungsräumen kartieren die Städte, Schienenwege des Bundes das Eisenbahn-Bundesamt.</p>
 <p><strong>Hochwasser:</strong> Die Gefahrenkarten des HLNUG zeigen Überflutungshöhen nur innerhalb potenzieller Überschwemmungsgebiete der berechneten Gewässer. Kategorien 1 und 2 beschreiben Bereiche hinter Verwallungen oder Deichen.</p>
 <p><strong>Nicht enthalten:</strong> Angaben, die nicht in den offenen Daten stehen, etwa Baujahr oder Eigentum.</p></div>
-</main></body></html>
+</main>
+<script type="module">
+{
+const box=document.getElementById('app');
+const knopf=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;box.appendChild(b);return b;};
+const icon=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#0b5394';g.fillRect(0,0,256,256);g.fillStyle='#fff';g.beginPath();g.moveTo(128,46);g.lineTo(214,120);g.lineTo(42,120);g.closePath();g.fill();g.fillRect(66,120,124,92);g.fillStyle='#0b5394';g.fillRect(84,140,88,8);g.fillRect(84,160,88,8);g.fillRect(84,180,60,8);return c.toDataURL('image/png');};
+const start=async()=>{
+  const d=window.claude?await window.claude.use('desktop').catch(()=>null):null;
+  if(!d)return;
+  if(d.window&&d.app){
+    d.app.dock.setIcon(icon()).catch(console.error);
+    knopf('Drucken / als PDF speichern',()=>d.window.print().catch(e=>{box.lastChild.textContent='Drucken gerade nicht möglich – bitte erneut klicken';console.error(e);}));
+    return;
+  }
+  const zeige=(s)=>{
+    box.textContent='';
+    if(s==='installed'&&d.install.open){knopf('Als App öffnen',()=>d.install.open().then(zeige,console.error));}
+    else if(s==='available'||s==='cancelled'){knopf('Als App installieren',()=>d.install.request().then(r=>r==='installed'?d.install.state().then(zeige):zeige(r),console.error));}
+    else if(s==='opened'){knopf('Als App öffnen',()=>d.install.open().then(zeige,console.error));}
+  };
+  zeige(await d.install.state().catch(()=>'unavailable'));
+};
+start();
+}
+</script>
+</body></html>
