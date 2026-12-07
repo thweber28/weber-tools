@@ -160,10 +160,11 @@ async function get(url, { tries = 4, timeout = 60000 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeout) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.endgueltig = [401, 403, 404].includes(r.status); throw e; }
       return await r.text();
     } catch (e) {
       last = e;
+      if (e.endgueltig) break; // Ablehnung nicht durch Wiederholen umgehen
       await new Promise((res) => setTimeout(res, 800 * (i + 1) ** 2));
     }
   }
@@ -404,14 +405,14 @@ async function solar(geb) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(Q.solar.abfrage, { method: 'POST', body, headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}`); if ([401, 403, 404].includes(r.status)) throw Object.assign(e, { endgueltig: true }); throw e; }
       const row = JSON.parse(await r.text()).row?.[0];
       if (!row) throw new Error('Antwort ohne Daten');
       const num = (v) => (v == null || Number(v) <= -96 ? null : Number(v));
       if (num(row.flaeche2d_0) == null) return { status: `Dienst meldet Code ${row.flaeche2d_0}` };
       return { global: num(row.global), neigung: num(row.neigung), exposition: num(row.exposition), modulflaeche: num(row.modulf_0),
         strom: num(row.strom), eignung: row.eignung || null, flaechentyp: row.flaechentyp || null, flaeche2d: num(row.flaeche2d_0) };
-    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 1000 * (i + 1))); }
+    } catch (e) { last = e; if (e.endgueltig) break; await new Promise((res) => setTimeout(res, 1000 * (i + 1))); }
   }
   throw last;
 }
@@ -664,7 +665,7 @@ async function bplanKatalog(gemeinde, bb) {
         }
       }
       eintrag.status = 'abgefragt';
-    } catch (e) { eintrag.status = `Abruf fehlgeschlagen (${e.message.split('– ').pop()})`; }
+    } catch (e) { const m = e.message.split('– ').pop(); eintrag.status = /HTTP 40[13]/.test(m) ? `Abruf fehlgeschlagen – vom Dienst verweigert (${m}); nicht wiederholt` : `Abruf fehlgeschlagen (${m})`; }
   }
   return { gefunden, plaene };
 }
@@ -923,7 +924,7 @@ async function stichprobe(n, seed) {
     `| Abschnitt | Zeile der Akte | gefüllt (von ${adressen.length}) | davon Abruf fehlgeschlagen |`, `|---|---|---:|---:|`, ...zaehl.map((z) => `| ${z.abschnitt} | ${z.feld} | ${z.gefuellt} | ${z.fehler} |`), ``,
     `„Gefüllt“ heißt: Der Dienst liefert einen Wert. Beim BKG-Starkregen zählt auch ein Modellwert unter 10 cm (die Karte zeigt ihn nicht farbig); mit Maximum ≥ 10 cm: außergewöhnlich ${sr10('agw')} von ${adressen.length}, extrem ${sr10('extrem')} von ${adressen.length}.`,
     `Auswahl: zufälliger Punkt in Hessen, daraus zufällige Hauskoordinate (max. 200) im 3-km-Quadrat; Gegenden mit dichter Bebauung sind dadurch nicht anteilig gewichtet.`, ``].join('\n');
-  const wv = pruefeText(md); if (wv.length) throw new Error('stichprobe.md enthält unzulässige Wörter: ' + wv);
+  const wv = pruefeText(md); if (wv.length) { console.error('stichprobe.md enthält unzulässige Wörter, wird nicht geschrieben:', wv); process.exit(2); }
   await writeFile(join(HERE, 'stichprobe.md'), md);
   await writeFile(join(HERE, 'stichprobe.json'), JSON.stringify(akten, (k, v) => (k === 'geom' ? undefined : v), 1));
   console.log('\n' + md);
