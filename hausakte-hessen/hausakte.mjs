@@ -764,6 +764,7 @@ function zeilen(a) {
   const kat = bp?.katalog?.gefunden?.length ? 'Katalog: ' + bp.katalog.gefunden.map((g) => `„${g.titel}“ (Lizenz ${g.lizenz}) – ${g.status}`).join('; ') : '';
   z('Planungsrecht', 'Bebauungspläne und Satzungen über den Flurstücken', pl.length ? pl.map((p) => `${fremd(p.name)}${p.datRecht ? ` (${p.datRecht.split('-').reverse().join('.')})` : ''}`).join('; ') : null, '–', bpQ,
     pl.length ? 'Nur Pläne, deren Geltungsbereich mindestens 1 % der Flurstücksfläche deckt; Details in der Tabelle. Spätere Änderungen können Festsetzungen ersetzen, oft nur in einem Teilbereich.' : [bp?.hinweis ? `${bp.hinweis}.` : '', kat, 'Zulässigkeit ggf. nach § 34/§ 35 BauGB prüfen; die Wirksamkeit eines Plans belegt nur die Gemeinde.'].filter(Boolean).join(' '));
+  if (!pl.length && bp?.katalog?.gefunden?.some((g) => g.status.startsWith('Abruf fehlgeschlagen'))) Z[Z.length - 1].fehler = true;
   z('Planungsrecht', 'Art der baulichen Nutzung laut Plan-Dienst', pl.some((p) => p.nutzung) ? [...new Set(pl.filter((p) => p.nutzung).map((p) => p.nutzung))].join('; ') : null, 'Kürzel nach BauNVO (z. B. WA = allgemeines Wohngebiet)', bpQ, 'Angabe des Dienstes je Plan, nicht flurstücksgenau.');
   const jung = [...pl].sort((x, y) => (y.datRecht || '').localeCompare(x.datRecht || ''))[0];
   z('Planungsrecht', 'Voraussichtlich maßgebliche BauNVO-Fassung (jüngster Plan)', jung?.baunvo?.fassung || null, '–', bpQ, jung?.baunvo ? `${fremd(jung.name)}: ${jung.baunvo.basis}. Maßgeblich ist die Fassung zur Zeit der öffentlichen Auslegung (§§ 25, 25a, 25c BauNVO).` : '');
@@ -805,8 +806,8 @@ function zeilen(a) {
   z('Schutz und Denkmal', 'Welterbe oder Pufferzone', dmz(['welterbe', 'pufferzone']), '–', Q.denkmal);
   const sz = a.schutz;
   z('Schutz und Denkmal', 'Überschwemmungsgebiet nach HWG', sz?.uesg?.length ? sz.uesg.map((u) => `${fremd(u.NAME)} – Status: ${u.STATUS}`).join('; ') : null, '–', Q.uesg, sz?.uesg?.length ? 'Bei Status „festgesetzt“ gelten die Vorschriften des § 78 WHG.' : '');
-  z('Schutz und Denkmal', 'Wasserschutzgebiet (Zone)', sz?.wsg?.length ? sz.wsg.map((w) => `${fremd(w.WSG_KURZNAME)}, Zone ${w.ZONE} (${w.STATUS_RPU})`).join('; ') : null, '–', Q.wsg, sz?.wsg?.[0]?.STAATSANZEIGER_LINK ? `Verordnung: ${sz.wsg[0].STAATSANZEIGER_LINK}` : '');
-  z('Schutz und Denkmal', 'Heilquellenschutzgebiet (Zone)', sz?.hqs?.length ? sz.hqs.map((w) => `${fremd(w.WSG_KURZNAME)}, Zone ${w.ZONE} (${w.STATUS_RPU})`).join('; ') : null, '–', Q.wsg);
+  z('Schutz und Denkmal', 'Wasserschutzgebiet (Zone)', sz?.wsg?.length ? sz.wsg.map((w) => `${fremd(w.WSG_KURZNAME)}, Zone ${w.ZONE ?? 'ohne Angabe im Dienst'} (${w.STATUS_RPU ?? 'Status ohne Angabe'})`).join('; ') : null, '–', Q.wsg, sz?.wsg?.[0]?.STAATSANZEIGER_LINK ? `Verordnung: ${sz.wsg[0].STAATSANZEIGER_LINK}` : '');
+  z('Schutz und Denkmal', 'Heilquellenschutzgebiet (Zone)', sz?.hqs?.length ? sz.hqs.map((w) => `${fremd(w.WSG_KURZNAME)}, Zone ${w.ZONE ?? 'ohne Angabe im Dienst'} (${w.STATUS_RPU ?? 'Status ohne Angabe'})`).join('; ') : null, '–', Q.wsg);
   return Z;
 }
 

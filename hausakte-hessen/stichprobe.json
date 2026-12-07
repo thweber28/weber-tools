@@ -1,7 +1,7 @@
 [
  {
   "adresse": "Tannenweg 7, Herbstein",
-  "abgerufen": "2026-12-07T21:30:11.056Z",
+  "abgerufen": "2026-12-07T22:24:20.324Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Tannenweg",
@@ -140,11 +140,134 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 123.39283899357213
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Herbstein",
+     "GESL": "06535008",
+     "GASL": "6055",
+     "GEMA": "Steinfurt",
+     "GENU": "2791",
+     "BRW": "26 EUR/m²",
+     "WNUM": "27910002",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "1000 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Landkreises Fulda und des Vogelsbergkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_fulda_vogelsberg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "3739",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606055-gaa-fd-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "116469"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Herbstein",
+     "GESL": "06535008",
+     "GASL": "6055",
+     "GEMA": "Steinfurt",
+     "GENU": "2791",
+     "BRW": "26 EUR/m²",
+     "WNUM": "27910002",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Landkreises Fulda und des Vogelsbergkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_fulda_vogelsberg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "7266",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606055-gaa-fd-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "44455"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 34
+  },
+  "bplan": {
+   "dienst": {
+    "name": "Bebauungspläne und sonstige Satzungen der Gemeinden im Vogelsbergkreis (WFS ds_plu_bplan_<Gemeinde>)",
+    "stelle": "Vogelsbergkreis, Geoportal Vogelsberg",
+    "url": "https://www.geoportal-vogelsberg.de/ws/wfs/ds_plu_bplan_{k}/ows.wfs",
+    "lizenz": "CC0 1.0 – laut Dienst: „Dieser Datensatz darf gemäß der Creative Commons CC0 1.0 Universal (Public Domain Dedication) genutzt werden“",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.de"
+   },
+   "plaene": [],
+   "katalog": null
+  },
+  "ist": {
+   "bezug": 1119,
+   "haupt": 224.9375,
+   "neben": 0,
+   "grzHaupt": 0.2010165326184093,
+   "grzMitNeben": 0.2010165326184093,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE060600002ExfBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 123.5,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE060600002ExiBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 67.25,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE060600002ExjBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 34.1875,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 24
  },
  {
   "adresse": "Am Goldfloß 23, Bad Endbach",
-  "abgerufen": "2026-12-07T21:30:19.080Z",
+  "abgerufen": "2026-12-07T22:24:31.384Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Am Goldfloß",
@@ -286,11 +409,132 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 75.52951350128316
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Bad Endbach",
+     "GESL": "06534003",
+     "GASL": "6054",
+     "GEMA": "Hartenrod",
+     "GENU": "2505",
+     "BRW": "70 EUR/m²",
+     "WNUM": "25050110",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "600 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Gießen, Marburg-Biedenkopf und des Lahn-Dill-Kreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_giessen_marburg-biedenkopf_lahn-dill.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "13346",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606054-gaa-mr-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "113181"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Bad Endbach",
+     "GESL": "06534003",
+     "GASL": "6054",
+     "GEMA": "Hartenrod",
+     "GENU": "2505",
+     "BRW": "65 EUR/m²",
+     "WNUM": "25050110",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "0,60",
+     "FLAE": "600 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Gießen, Marburg-Biedenkopf und des Lahn-Dill-Kreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_giessen_marburg-biedenkopf_lahn-dill.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "23923",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606054-gaa-mr-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "74241"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 58
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [
+     {
+      "titel": "Bauleitplanung",
+      "lizenz": "dl-zero-de/2.0",
+      "offen": true,
+      "url": "https://geoservices.marburg-biedenkopf.de/wfs/bauleitplanung/06534003?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "Abruf fehlgeschlagen (HTTP 403)"
+     }
+    ],
+    "plaene": []
+   },
+   "hinweis": "kein offener B-Plan-Dienst gefunden"
+  },
+  "ist": {
+   "bezug": 724,
+   "haupt": 94,
+   "neben": 0,
+   "grzHaupt": 0.1298342541436464,
+   "grzMitNeben": 0.1298342541436464,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE062100005NjCBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 76,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06210001OoOzBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 18,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Hundertmorgenring 69, Mörfelden-Walldorf",
-  "abgerufen": "2026-12-07T21:30:27.477Z",
+  "abgerufen": "2026-12-07T22:24:45.724Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Hundertmorgenring",
@@ -448,11 +692,125 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 75.4536890008933
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Mörfelden-Walldorf",
+     "GESL": "06433008",
+     "GASL": "6051",
+     "GEMA": "Walldorf",
+     "GENU": "42",
+     "BRW": "725 EUR/m²",
+     "WNUM": "00420005",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "16183",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606051-gaa-hp-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "127901"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Mörfelden-Walldorf",
+     "GESL": "06433008",
+     "GASL": "6051",
+     "GEMA": "Walldorf",
+     "GENU": "42",
+     "BRW": "775 EUR/m²",
+     "WNUM": "420005",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "17152",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606051-gaa-hp-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "60283"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 25
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [],
+    "plaene": [],
+    "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Mörfelden-Walldorf“"
+   },
+   "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Mörfelden-Walldorf“"
+  },
+  "ist": {
+   "bezug": 406,
+   "haupt": 127,
+   "neben": 0,
+   "grzHaupt": 0.312807881773399,
+   "grzMitNeben": 0.312807881773399,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06120000mlHhBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 75.25,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000mlHkBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 51.75,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 19
  },
  {
   "adresse": "Viesebecker Straße 7, Volkmarsen",
-  "abgerufen": "2026-12-07T21:30:34.888Z",
+  "abgerufen": "2026-12-07T22:24:54.451Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Viesebecker Straße",
@@ -594,11 +952,188 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 96.11048450043643
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Volkmarsen",
+     "GESL": "06635020",
+     "GASL": "6057",
+     "GEMA": "Lütersheim",
+     "GENU": "1762",
+     "BRW": "30 EUR/m²",
+     "WNUM": "17620002",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "1200 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Kassel und Waldeck-Frankenberg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_kassel_waldeck-frankenberg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "22844",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606057-gaa-kb-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "131809"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Volkmarsen",
+     "GESL": "06635020",
+     "GASL": "6057",
+     "GEMA": "Lütersheim",
+     "GENU": "1762",
+     "BRW": "30 EUR/m²",
+     "WNUM": "17620002",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "1200 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Kassel und Waldeck-Frankenberg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_kassel_waldeck-frankenberg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "25501",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606057-gaa-kb-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "63881"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 34
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [
+     {
+      "titel": "Bebauungspläne Stadt Volkmarsen",
+      "lizenz": "keine Angabe",
+      "offen": false,
+      "url": "https://www.gdi-nordhessen.de/ws/wfs/527a38c9-ebf3-41ea/ds_plu_bplan_vol/ows.wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "nicht verwendet: Lizenz nicht offen oder nicht belegt"
+     }
+    ],
+    "plaene": []
+   },
+   "hinweis": "kein offener B-Plan-Dienst gefunden"
+  },
+  "ist": {
+   "bezug": 1249,
+   "haupt": 484.125,
+   "neben": 0,
+   "grzHaupt": 0.3876100880704564,
+   "grzMitNeben": 0.3876100880704564,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06180000A6S7BL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 96.0625,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SaBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 146.25,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SbBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 19,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6ScBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 17.5625,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SdBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 2.5,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SfBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 27,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SgBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 45.125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6ShBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 111.375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06180000A6SiBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 19.25,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 23
  },
  {
   "adresse": "Gillgarten 5, Weilrod",
-  "abgerufen": "2026-12-07T21:30:42.511Z",
+  "abgerufen": "2026-12-07T22:25:03.315Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Gillgarten",
@@ -737,11 +1272,141 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 75.6729579973219
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Weilrod",
+     "GESL": "06434013",
+     "GASL": "6052",
+     "GEMA": "Rod a. d. Weil",
+     "GENU": "833",
+     "BRW": "130 EUR/m²",
+     "WNUM": "08330001",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "650 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Hochtaunuskreises, des Main-Taunus-Kreises, des Rheingau-Taunus-Kreises und des Landkreises Limburg-Weilburg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_hochtaunus_main-taunus_rheingau-taunus_limburg-weilburg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "14804",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606052-gaa-lm-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "119874"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Weilrod",
+     "GESL": "06434013",
+     "GASL": "6052",
+     "GEMA": "Rod a. d. Weil",
+     "GENU": "833",
+     "BRW": "130 EUR/m²",
+     "WNUM": "8330001",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "650 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Hochtaunuskreises, des Main-Taunus-Kreises, des Rheingau-Taunus-Kreises und des Landkreises Limburg-Weilburg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_hochtaunus_main-taunus_rheingau-taunus_limburg-weilburg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "16404",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606052-gaa-lm-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "50240"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 32
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [],
+    "plaene": [],
+    "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Weilrod“"
+   },
+   "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Weilrod“"
+  },
+  "ist": {
+   "bezug": 634,
+   "haupt": 115.6875,
+   "neben": 0,
+   "grzHaupt": 0.1824723974763407,
+   "grzMitNeben": 0.1824723974763407,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06200000IbDHBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 75.625,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06200000IbDKBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 7.8125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06200000IbDLBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 21.6875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06200000IbDMBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 10.5625,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Bogenstraße 40, Hanau (historisch)",
-  "abgerufen": "2026-12-07T21:30:49.919Z",
+  "abgerufen": "2026-12-07T22:25:14.079Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Bogenstraße",
@@ -889,11 +1554,141 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 72.51917649818748
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Hanau",
+     "GESL": "06415000",
+     "GASL": "6053",
+     "GEMA": "Wolfgang",
+     "GENU": "1028",
+     "BRW": "320 EUR/m²",
+     "WNUM": "10280002",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "600 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Main-Kinzig-Kreises, des Wetteraukreises und der Stadt Hanau",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_main-kinzig_wetteraukreis.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "26880",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606053-gaa-bd-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "100393"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Hanau",
+     "GESL": "06435014",
+     "GASL": "6053",
+     "GEMA": "Wolfgang",
+     "GENU": "1028",
+     "BRW": "315 EUR/m²",
+     "WNUM": "10280002",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "600 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Main-Kinzig-Kreises und des Wetteraukreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_main-kinzig_wetteraukreis.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "1824",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606053-gaa-bd-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "77913"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 33
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [],
+    "plaene": [],
+    "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Hanau“"
+   },
+   "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Hanau“"
+  },
+  "ist": {
+   "bezug": 913,
+   "haupt": 121.0625,
+   "neben": 0,
+   "grzHaupt": 0.1325985761226725,
+   "grzMitNeben": 0.1325985761226725,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE05970000jBK9BL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 72.625,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE05970000jBKcBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 7,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE05970000jBKdBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 10.9375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE05970000jBKeBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 30.5,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 21
  },
  {
   "adresse": "Heinrich-Heine-Straße 41, Marburg",
-  "abgerufen": "2026-12-07T21:30:57.397Z",
+  "abgerufen": "2026-12-07T22:25:25.545Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Heinrich-Heine-Straße",
@@ -1035,11 +1830,153 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 154.8674720022206
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Marburg",
+     "GESL": "06534014",
+     "GASL": "6032",
+     "GEMA": "Marburg",
+     "GENU": "2626",
+     "BRW": "430 EUR/m²",
+     "WNUM": "26260006",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "reines Wohngebiet",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "900 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Stadt Marburg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_stadt_marburg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "10390",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606032-marburg-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "113326"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Marburg",
+     "GESL": "06534014",
+     "GASL": "6032",
+     "GEMA": "Marburg",
+     "GENU": "2626",
+     "BRW": "420 EUR/m²",
+     "WNUM": "26260006",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Reines Wohngebiet",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "900 m²",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Stadt Marburg",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_stadt_marburg.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "17855",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606032-marburg-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "71335"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 32
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [
+     {
+      "titel": "Bauleitplanung",
+      "lizenz": "dl-zero-de/2.0",
+      "offen": true,
+      "url": "https://geoservices.marburg-biedenkopf.de/wfs/bauleitplanung/06534001?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "Abruf fehlgeschlagen (HTTP 403)"
+     },
+     {
+      "titel": "Bauleitplanung",
+      "lizenz": "dl-zero-de/2.0",
+      "offen": true,
+      "url": "https://geoservices.marburg-biedenkopf.de/wfs/bauleitplanung/06534002?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "Abruf fehlgeschlagen (HTTP 403)"
+     },
+     {
+      "titel": "Bauleitplanung",
+      "lizenz": "dl-zero-de/2.0",
+      "offen": true,
+      "url": "https://geoservices.marburg-biedenkopf.de/wfs/bauleitplanung/06534003?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "Abruf fehlgeschlagen (HTTP 403)"
+     },
+     {
+      "titel": "Bauleitplanung",
+      "lizenz": "dl-zero-de/2.0",
+      "offen": true,
+      "url": "https://geoservices.marburg-biedenkopf.de/wfs/bauleitplanung/06534004?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "status": "Abruf fehlgeschlagen (HTTP 403)"
+     }
+    ],
+    "plaene": []
+   },
+   "hinweis": "kein offener B-Plan-Dienst gefunden"
+  },
+  "ist": {
+   "bezug": 1255,
+   "haupt": 169.8125,
+   "neben": 0,
+   "grzHaupt": 0.13530876494023905,
+   "grzMitNeben": 0.13530876494023905,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06210000Ejm7BL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 154.6875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06210000EjmaBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 15.125,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 24
  },
  {
   "adresse": "Lindenweg 35, Eschwege",
-  "abgerufen": "2026-12-07T21:31:05.196Z",
+  "abgerufen": "2026-12-07T22:25:53.509Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Lindenweg",
@@ -1194,11 +2131,124 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 145.48210600282115
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Eschwege",
+     "GESL": "06636003",
+     "GASL": "6056",
+     "GEMA": "Niederhone",
+     "GENU": "2196",
+     "BRW": "48 EUR/m²",
+     "WNUM": "21960037",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "reines Wohngebiet",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Landkreises Hersfeld-Rotenburg, des Schwalm-Eder-Kreises und des Werra-Meißner-Kreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_hersfeld-rotenburg_schwalm-eder_werra-meissner.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "5070",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606056-gaa-hr-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "103521"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Eschwege",
+     "GESL": "06636003",
+     "GASL": "6056",
+     "GEMA": "Niederhone",
+     "GENU": "2196",
+     "BRW": "48 EUR/m²",
+     "WNUM": "21960037",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Reines Wohngebiet",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich des Landkreises Hersfeld-Rotenburg, des Schwalm-Eder-Kreises und des Werra-Meißner-Kreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_hersfeld-rotenburg_schwalm-eder_werra-meissner.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "13254",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606056-gaa-hr-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "45901"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 36
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [
+     {
+      "titel": "Bebauungspläne Kreisstadt  Eschwege",
+      "lizenz": "keine Angabe",
+      "offen": false,
+      "url": "https://www.gdi-nordosthessen.de/ws/wfs/ds_plu_bplan_ewg/ows.wfs?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+      "status": "nicht verwendet: Lizenz nicht offen oder nicht belegt"
+     }
+    ],
+    "plaene": []
+   },
+   "hinweis": "kein offener B-Plan-Dienst gefunden"
+  },
+  "ist": {
+   "bezug": 2020,
+   "haupt": 145.75,
+   "neben": 0,
+   "grzHaupt": 0.07215346534653465,
+   "grzMitNeben": 0.07215346534653465,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06150000bXQSBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 145.75,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 26
  },
  {
   "adresse": "Wilhelm-Leuschner-Straße 43, Riedstadt",
-  "abgerufen": "2026-12-07T21:31:12.700Z",
+  "abgerufen": "2026-12-07T22:26:02.579Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Wilhelm-Leuschner-Straße",
@@ -1354,11 +2404,197 @@
    "flaechentyp": "Dachfläche",
    "flaeche2d": 76.45308549993496
   },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Riedstadt",
+     "GESL": "06433011",
+     "GASL": "6051",
+     "GEMA": "Erfelden",
+     "GENU": "21",
+     "BRW": "330 EUR/m²",
+     "WNUM": "00210001",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "gemischte Baufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "M",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "24433",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606051-gaa-hp-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "126432"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Riedstadt",
+     "GESL": "06433011",
+     "GASL": "6051",
+     "GEMA": "Erfelden",
+     "GENU": "21",
+     "BRW": "350 EUR/m²",
+     "WNUM": "210001",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "gemischte Baufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "M",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "14616",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606051-gaa-hp-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "60730"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 26
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [],
+    "plaene": [],
+    "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Riedstadt“"
+   },
+   "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Riedstadt“"
+  },
+  "ist": {
+   "bezug": 2583,
+   "haupt": 1304.75,
+   "neben": 0,
+   "grzHaupt": 0.5051296941540844,
+   "grzMitNeben": 0.5051296941540844,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE06120000kjbJBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 76.5,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbMBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 345.3125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbNBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 385.75,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbOBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 69.3125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbPBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 37.875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbQBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 19.3125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbRBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 138.5,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbSBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 77.375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbTBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 70.6875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbUBL",
+     "funktion": "Gebäude für Wirtschaft oder Gewerbe",
+     "klasse": "Hauptgebäude",
+     "flaeche": 83.3125,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120000kjbZBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 0.8125,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
+  },
   "pruefpunkte": 20
  },
  {
   "adresse": "Beethovenstraße 69, Obertshausen",
-  "abgerufen": "2026-12-07T21:31:19.981Z",
+  "abgerufen": "2026-12-07T22:26:10.979Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Beethovenstraße",
@@ -1499,6 +2735,168 @@
    "eignung": "Geeignet",
    "flaechentyp": "Dachfläche",
    "flaeche2d": 185.69800650042006
+  },
+  "boris": {
+   "s2026": [
+    {
+     "GENA": "Obertshausen",
+     "GESL": "06438010",
+     "GASL": "6051",
+     "GEMA": "Obertshausen",
+     "GENU": "750",
+     "BRW": "775 EUR/m²",
+     "WNUM": "07500023",
+     "STAG": "01.01.2026",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "13552",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2025-11/0606051-gaa-hp-2026.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "127057"
+    }
+   ],
+   "s2024": [
+    {
+     "GENA": "Obertshausen",
+     "GESL": "06438010",
+     "GASL": "6051",
+     "GEMA": "Obertshausen",
+     "GENU": "750",
+     "BRW": "775 EUR/m²",
+     "WNUM": "7500023",
+     "STAG": "01.01.2024",
+     "ENTW_KLART": "Baureifes Land",
+     "BEIT_KLART": "erschließungsbeitragsfrei",
+     "NUTA_KLART": "Wohnbaufläche",
+     "ERGN_KLART": "",
+     "NUTA_ERGNU": "",
+     "WGFZ": "-",
+     "FLAE": "-",
+     "VERF_KLART": "-",
+     "GABE": "Gutachterausschuss für Immobilienwerte für den Bereich der Landkreise Bergstraße, Darmstadt-Dieburg, Groß-Gerau, Offenbach und des Odenwaldkreises",
+     "URL": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-08/gaa_bergstrasse_darmstadt-dieburg_gross-gerau_offenbach_odenwald.pdf",
+     "NUTA_FARB": "W",
+     "NUTA1_BRW": "",
+     "NUTA2_BRW": "",
+     "NUTA3_BRW": "",
+     "NUTA4_BRW": "",
+     "ACKERZAHL": "-",
+     "GRUENZAHL": "-",
+     "BEM": "-",
+     "ID": "5145",
+     "LUMNUM": "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2024-02/0606051-gaa-hp-2024.pdf",
+     "BRW_ZAHL": "",
+     "ID1": "62477"
+    }
+   ]
+  },
+  "denkmal": [],
+  "schutz": {
+   "uesg": [],
+   "wsg": [],
+   "hqs": [],
+   "punkte": 31
+  },
+  "bplan": {
+   "dienst": null,
+   "plaene": [],
+   "katalog": {
+    "gefunden": [],
+    "plaene": [],
+    "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Obertshausen“"
+   },
+   "hinweis": "kein B-Plan-Dienst im Katalog des Geoportals Hessen zu „Obertshausen“"
+  },
+  "ist": {
+   "bezug": 3263,
+   "haupt": 831.5,
+   "neben": 0,
+   "grzHaupt": 0.2548268464603126,
+   "grzMitNeben": 0.2548268464603126,
+   "gfz": null,
+   "gfzQuelle": null,
+   "gebaeude": [
+    {
+     "oid": "DEHE061200010BHHBL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 55.875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010BHIBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 185.6875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010BHLBL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 104.375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010BHMBL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 17.875,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010BHNBL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 17.9375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010BHOBL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 18,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE061200010CEVBL",
+     "funktion": "Wohngebäude",
+     "klasse": "Hauptgebäude",
+     "flaeche": 361.9375,
+     "geschosse": null,
+     "gsQuelle": null
+    },
+    {
+     "oid": "DEHE06120001KtL2BL",
+     "funktion": "Gebäude zum Parken",
+     "klasse": "Hauptgebäude",
+     "flaeche": 69.8125,
+     "geschosse": null,
+     "gsQuelle": null
+    }
+   ]
   },
   "pruefpunkte": 27
  }

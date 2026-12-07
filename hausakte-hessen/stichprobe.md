@@ -1,6 +1,6 @@
 # Stichprobe Hausakte Hessen
 
-Seed 2026, 2026-12-07T21:31:27.691Z, 10 Adressen:
+Seed 2026, 2026-12-07T22:26:19.858Z, 10 Adressen:
 
 1. Tannenweg 7, Herbstein
 2. Am Goldfloß 23, Bad Endbach
@@ -52,6 +52,34 @@ Seed 2026, 2026-12-07T21:31:27.691Z, 10 Adressen:
 | Solar | Modulfläche | 10 | 0 |
 | Solar | Möglicher Stromertrag | 10 | 0 |
 | Solar | Ausgewertete Grundfläche (2D) | 10 | 0 |
+| Bodenrichtwert | Bodenrichtwert zum 01.01.2026 | 10 | 0 |
+| Bodenrichtwert | Bodenrichtwert zum 01.01.2024 (Vergleich) | 10 | 0 |
+| Bodenrichtwert | Entwicklungszustand der Richtwertzone | 10 | 0 |
+| Bodenrichtwert | Beitragsrechtlicher Zustand der Richtwertzone | 10 | 0 |
+| Bodenrichtwert | Art der Nutzung des Richtwertgrundstücks | 10 | 0 |
+| Bodenrichtwert | Wertrelevante GFZ (WGFZ) des Richtwertgrundstücks | 0 | 0 |
+| Bodenrichtwert | Fläche des Richtwertgrundstücks | 6 | 0 |
+| Bodenrichtwert | Sanierungs- oder Entwicklungsgebiet (Richtwertzone) | 0 | 0 |
+| Bodenrichtwert | Zuständiger Ausschuss | 10 | 0 |
+| Bodenrichtwert | Erläuterungen zu den Bodenrichtwerten (PDF) | 10 | 0 |
+| Planungsrecht | Bebauungspläne und Satzungen über den Flurstücken | 0 | 0 |
+| Planungsrecht | Art der baulichen Nutzung laut Plan-Dienst | 0 | 0 |
+| Planungsrecht | Voraussichtlich maßgebliche BauNVO-Fassung (jüngster Plan) | 0 | 0 |
+| Planungsrecht | Flächennutzungsplan (Darstellung) | 0 | 0 |
+| Maß der Nutzung | GRZ laut Bebauungsplan | 0 | 0 |
+| Maß der Nutzung | GFZ laut Bebauungsplan | 0 | 0 |
+| Maß der Nutzung | Ist-GRZ Hauptgebäude | 10 | 0 |
+| Maß der Nutzung | Ist-GRZ mit Garagen/Nebengebäuden | 10 | 0 |
+| Maß der Nutzung | Ist-GFZ | 0 | 0 |
+| Maß der Nutzung | Bezugsfläche (amtliche Fläche der Flurstücke unter dem Gebäude) | 10 | 0 |
+| Maß der Nutzung | Rahmen nach § 19 Abs. 4 Satz 2 BauNVO für Garagen, Stellplätze, Nebenanlagen | 0 | 0 |
+| Schutz und Denkmal | Baudenkmal am Gebäude | 0 | 0 |
+| Schutz und Denkmal | Gesamtanlage (Flächendenkmal) auf dem Flurstück | 0 | 0 |
+| Schutz und Denkmal | Archäologisches Denkmal auf dem Flurstück | 0 | 0 |
+| Schutz und Denkmal | Welterbe oder Pufferzone | 0 | 0 |
+| Schutz und Denkmal | Überschwemmungsgebiet nach HWG | 0 | 0 |
+| Schutz und Denkmal | Wasserschutzgebiet (Zone) | 0 | 0 |
+| Schutz und Denkmal | Heilquellenschutzgebiet (Zone) | 0 | 0 |
 
 „Gefüllt“ heißt: Der Dienst liefert einen Wert. Beim BKG-Starkregen zählt auch ein Modellwert unter 10 cm (die Karte zeigt ihn nicht farbig); mit Maximum ≥ 10 cm: außergewöhnlich 4 von 10, extrem 4 von 10.
 Auswahl: zufälliger Punkt in Hessen, daraus zufällige Hauskoordinate (max. 200) im 3-km-Quadrat; Gegenden mit dichter Bebauung sind dadurch nicht anteilig gewichtet.
