@@ -471,7 +471,7 @@ async function denkmal(geb, flPolys) {
     for (const f of d.features || []) {
       const P = geojsonPolys(f.geometry);
       const pt = f.geometry?.type === 'Point' ? f.geometry.coordinates : null;
-      const amGeb = P.length ? overlapArea(geb.geom, P) : 0;
+      const amGeb = P.length ? overlapArea(geb.geom, P) : pt && inPolys(pt[0], pt[1], geb.geom) ? 1 : 0;
       const amFl = P.length ? overlapArea(ref, P) : pt && inPolys(pt[0], pt[1], ref) ? 1 : 0;
       if (amGeb >= 1 || amFl >= 1) res.push({ typ, label, name: fremd((f.properties?.siteName || '').trim()), link: f.properties?.publicationSource || '', amGebaeude: amGeb >= 1, flaeche: amFl });
     }
@@ -504,7 +504,7 @@ async function bplanFulda(bb) {
   return (d.features || []).map((f) => { const p = f.properties || {}; return {
     name: p.PLAN_NAME || p.PLAN_ORIG, nr: p.PLAN_NR, art: p.PLAN_ART, aenderung: p.AENDERUNG, ursprung: p.URSP_PLAN_NR || p.PLAN_NR,
     datRecht: datum(p.DAT_RECHT), datSatz: datum(p.DAT_SATZ), datAusl: datum(p.DAT_AUSL), datAufst: datum(p.DAT_AUFST),
-    nutzung: leer(p.NUTZFREI), status: 'im Dienst mit Rechtskraftdatum geführt', pdf: leer(p.LINK_SONST), begruendung: leer(p.LINK_BEGRUENDUNG), quelle: Q.bplanFd, geom: geojsonPolys(f.geometry) }; });
+    nutzung: leer(p.NUTZFREI), status: 'Rechtszustand im Dienst ohne Angabe (nur Rechtskraftdatum)', pdf: leer(p.LINK_SONST), begruendung: leer(p.LINK_BEGRUENDUNG), quelle: Q.bplanFd, geom: geojsonPolys(f.geometry) }; });
 }
 const vbTypen = {};
 async function bplanVogelsberg(bb) {
@@ -567,16 +567,18 @@ async function ocrPdf(url) {
   } finally { await rm(work, { recursive: true, force: true }); }
 }
 const OCR_MUSTER = [
-  ['GRZ', /(?:\bGRZ\b|Grundfl[äa]chenzahl)[^\n\d]{0,40}(0[,.]\d{1,2})/gi],
-  ['GFZ', /(?:\bGFZ\b|Geschos+fl[äa]chenzahl)[^\n]{0,60}?(\d[,.]\d{1,2})/gi],
-  ['Vollgeschosse', /(?:Zahl der Vollgeschosse|Vollgeschos\w*)[^\n]{0,40}/gi],
+  ['GRZ', /(?:\bGRZ\b|Grundfl[äa]chen(?:zahl|ziffer))[^\n\d]{0,40}(?<![\d.,])((?:0[,.]\d{1,2}|1[,.]0))(?![\d]|[.,]\d)/gi],
+  ['GFZ', /(?:\bGFZ\b|Gescho(?:ss|ß|s)fl[äa]chen(?:zahl|ziffer))[^\n]{0,60}?(?<![\d.,])(\d[,.]\d{1,2})(?![\d]|[.,]\d)/gi],
+  ['Vollgeschosse', /(?:Zahl der Vollgescho(?:ss|ß|s)e|Vollgescho(?:ss|ß|s)\w*)[^\n]{0,40}/gi],
   ['Bauweise', /\b(?:offene|geschlossene|abweichende)\s+Bauweise\b[^\n]{0,30}/gi],
 ];
 function ocrWerte(text) {
   const hits = [];
   for (const [art, re] of OCR_MUSTER) for (const m of text.matchAll(re)) {
     const s = Math.max(0, m.index - 30), zeile = fremd(text.slice(s, m.index + m[0].length + 10).replace(/\s+/g, ' ').trim());
-    hits.push({ art, wert: m[1] ? m[1].replace('.', ',') : null, zeile });
+    let wert = m[1] ? m[1].replace('.', ',') : null;
+    if (wert && art === 'GFZ' && zahl(wert) > 3.5) wert = null; // unplausibel (z. B. Datumsteil)
+    hits.push({ art, wert, zeile });
   }
   const seen = new Set();
   return hits.filter((h) => { const k = h.art + h.zeile; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
@@ -618,16 +620,17 @@ async function istWerte(geb, unter) {
     const a = overlapAreas(g.geom, unter.map((f) => ({ geom: f.geom }))).areas.reduce((s, v) => s + v, 0);
     if (a < 0.5) continue;
     const unterirdisch = /unter der Erdoberfläche/i.test(g.rellage);
-    const klasse = g.art !== 'Gebäude' ? 'Bauteil/Bauwerk (nicht eingerechnet)' : unterirdisch ? 'unterirdisch (nicht eingerechnet)' : g.oid === geb.oid || !NEBEN.test(g.funktion) ? 'Hauptgebäude' : 'Garage/Nebengebäude';
+    const klasse = g.art !== 'Gebäude' ? 'Bauteil/Bauwerk (nicht eingerechnet)' : unterirdisch ? 'unterirdisch (nicht eingerechnet)' : g.oid === geb.oid ? 'Hauptgebäude'
+      : NEBEN.test(g.funktion) ? 'Garage/Nebengebäude' : !g.funktion || /^sonstig/i.test(g.funktion) ? 'Funktion unklar' : 'Hauptgebäude';
     let gs = Number(g.geschosse) || null, gsQuelle = gs ? 'ALKIS' : null;
     if (!gs && g.oid === geb.oid && OPT.geschosse) { gs = OPT.geschosse; gsQuelle = 'Nutzer (--geschosse)'; }
     geb2.push({ oid: g.oid, funktion: g.funktion || g.art, klasse, flaeche: a, geschosse: gs, gsQuelle });
   }
   const sum = (k) => geb2.filter((g) => k.includes(g.klasse)).reduce((s, g) => s + g.flaeche, 0);
-  const haupt = sum(['Hauptgebäude']), neben = sum(['Garage/Nebengebäude']);
+  const haupt = sum(['Hauptgebäude']), neben = sum(['Garage/Nebengebäude', 'Funktion unklar']), unklar = sum(['Funktion unklar']);
   const hg = geb2.filter((g) => g.klasse === 'Hauptgebäude');
   const gfzOk = hg.length && hg.every((g) => g.geschosse);
-  return { bezug, haupt, neben, grzHaupt: bezug ? haupt / bezug : null, grzMitNeben: bezug ? (haupt + neben) / bezug : null,
+  return { bezug, haupt, neben, unklar, grzHaupt: bezug ? haupt / bezug : null, grzMitNeben: bezug ? (haupt + neben) / bezug : null,
     gfz: gfzOk && bezug ? hg.reduce((s, g) => s + g.flaeche * g.geschosse, 0) / bezug : null, gfzQuelle: gfzOk ? [...new Set(hg.map((g) => g.gsQuelle))].join(', ') : null, gebaeude: geb2 };
 }
 
@@ -744,11 +747,11 @@ function zeilen(a) {
 
   // ---- Bodenrichtwert (Euro-Ausnahme, siehe REGELN.md)
   const brw = (k) => a.boris?.[k]?.[0];
-  const b26 = brw('s2026'), b24 = brw('s2024');
-  const zonenHinweis = (k) => (a.boris?.[k]?.length > 1 ? `Am Adresspunkt liegen ${a.boris[k].length} Richtwertzonen übereinander: ${a.boris[k].map((f) => `${f.BRW} (${f.NUTA_KLART || f.ENTW_KLART})`).join('; ')}.` : '');
   const brwZahl = (f) => (f ? f.BRW.replace(/\s*(EUR|€)\s*\/\s*m²\s*$/, '') : null);
+  const b26 = brw('s2026'), b24 = brw('s2024');
+  const zonenHinweis = (k) => (a.boris?.[k]?.length > 1 ? `Am Adresspunkt liegen ${a.boris[k].length} Richtwertzonen übereinander: ${a.boris[k].map((f) => `${brwZahl(f)} (${f.NUTA_KLART || f.ENTW_KLART})`).join('; ')} – Einheit wie in dieser Zeile.` : '');
   z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2026', brwZahl(b26), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b26?.WNUM || KE}; gilt für das Richtwertgrundstück der Zone, nicht ohne Weiteres für dieses Grundstück.`, zonenHinweis('s2026')].filter(Boolean).join(' ')); Z[Z.length - 1].brw = !!b26;
-  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2024 (Vergleich)', brwZahl(b24), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b24?.WNUM || KE}.`, zonenHinweis('s2024')].filter(Boolean).join(' ')); Z[Z.length - 1].brw = !!b24;
+  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2024 (Vergleich)', brwZahl(b24), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b24?.WNUM || KE}; Richtwertgrundstück 2024: WGFZ ${leer(b24?.WGFZ) || KE}, Fläche ${leer(b24?.FLAE) || KE}, ${leer(b24?.NUTA_KLART) || KE}.`, zonenHinweis('s2024')].filter(Boolean).join(' ')); Z[Z.length - 1].brw = !!b24;
   z('Bodenrichtwert', 'Entwicklungszustand der Richtwertzone', leer(b26?.ENTW_KLART), '–', Q.boris, '§ 3 ImmoWertV 2021');
   z('Bodenrichtwert', 'Beitragsrechtlicher Zustand der Richtwertzone', leer(b26?.BEIT_KLART), '–', Q.boris, 'Zustand der Zone; für das Grundstück selbst gilt die Auskunft der Gemeinde (§ 5 Abs. 2 ImmoWertV 2021).');
   z('Bodenrichtwert', 'Art der Nutzung des Richtwertgrundstücks', leer(b26?.NUTA_KLART), '–', Q.boris);
@@ -763,37 +766,45 @@ function zeilen(a) {
   const bpQ = bp?.dienst || Q.katalog;
   const kat = bp?.katalog?.gefunden?.length ? 'Katalog: ' + bp.katalog.gefunden.map((g) => `„${g.titel}“ (Lizenz ${g.lizenz}) – ${g.status}`).join('; ') : '';
   z('Planungsrecht', 'Bebauungspläne und Satzungen über den Flurstücken', pl.length ? pl.map((p) => `${fremd(p.name)}${p.datRecht ? ` (${p.datRecht.split('-').reverse().join('.')})` : ''}`).join('; ') : null, '–', bpQ,
-    pl.length ? 'Nur Pläne, deren Geltungsbereich mindestens 1 % der Flurstücksfläche deckt; Details in der Tabelle. Spätere Änderungen können Festsetzungen ersetzen, oft nur in einem Teilbereich.' : [bp?.hinweis ? `${bp.hinweis}.` : '', kat, 'Zulässigkeit ggf. nach § 34/§ 35 BauGB prüfen; die Wirksamkeit eines Plans belegt nur die Gemeinde.'].filter(Boolean).join(' '));
+    pl.length ? 'Nur Pläne, deren Geltungsbereich mindestens 1 % der Flurstücksfläche deckt; Details in der Tabelle. Spätere Änderungen können Festsetzungen ersetzen, oft nur in einem Teilbereich. Die Wirksamkeit eines Plans belegt nur die Gemeinde; Verfahrensfehler können nach §§ 214, 215 BauGB unbeachtlich sein.' : [bp?.hinweis ? `${bp.hinweis}.` : '', kat, 'Zulässigkeit ggf. nach § 34/§ 35 BauGB prüfen; die Wirksamkeit eines Plans belegt nur die Gemeinde.'].filter(Boolean).join(' '));
   if (!pl.length && bp?.katalog?.gefunden?.some((g) => g.status.startsWith('Abruf fehlgeschlagen'))) Z[Z.length - 1].fehler = true;
   z('Planungsrecht', 'Art der baulichen Nutzung laut Plan-Dienst', pl.some((p) => p.nutzung) ? [...new Set(pl.filter((p) => p.nutzung).map((p) => p.nutzung))].join('; ') : null, 'Kürzel nach BauNVO (z. B. WA = allgemeines Wohngebiet)', bpQ, 'Angabe des Dienstes je Plan, nicht flurstücksgenau.');
   const jung = [...pl].sort((x, y) => (y.datRecht || '').localeCompare(x.datRecht || ''))[0];
   z('Planungsrecht', 'Voraussichtlich maßgebliche BauNVO-Fassung (jüngster Plan)', jung?.baunvo?.fassung || null, '–', bpQ, jung?.baunvo ? `${fremd(jung.name)}: ${jung.baunvo.basis}. Maßgeblich ist die Fassung zur Zeit der öffentlichen Auslegung (§§ 25, 25a, 25c BauNVO).` : '');
   z('Planungsrecht', 'Flächennutzungsplan (Darstellung)', null, '–', Q.katalog, 'Kein offener FNP-Dienst eingebunden. Der Flächennutzungsplan setzt keine GRZ/GFZ fest (§ 5 BauGB).');
+  Object.assign(Z[Z.length - 1], { wert: KE, fehler: false });
 
   // ---- Maß der baulichen Nutzung
   const iw = a.ist;
   const planWert = (art) => {
     const opt = art === 'GRZ' ? OPT.grz : OPT.gfz;
-    if (opt != null && Number.isFinite(opt)) return { text: `${de(opt, 2)} (vom Nutzer eingetragen)`, quelle: Q.nutzer, zahl: opt };
+    if (opt != null && Number.isFinite(opt)) return { text: `${de(opt, 2)} (vom Nutzer eingetragen)`, quelle: Q.nutzer, zahl: opt, plan: null, nutzer: true };
     const k = pl.filter((p) => p.anteil >= 0.5 && p.ocr?.treffer?.some((h) => h.art === art && h.wert)).sort((x, y) => (y.datRecht || '').localeCompare(x.datRecht || ''))[0];
     if (!k) return null;
     const w = [...new Set(k.ocr.treffer.filter((h) => h.art === art && h.wert).map((h) => h.wert))];
     return { text: `${w.join(' / ')} (OCR-Lesung, ungeprüft – ${fremd(k.name)})`, quelle: Q.ocr, zahl: w.length === 1 ? zahl(w[0]) : null, plan: k };
   };
-  const juenger = (p) => { const j = pl.filter((q) => q !== p && q.anteil >= 0.5 && (q.datRecht || '') > (p.datRecht || '')); return j.length ? ` Jüngere Pläne über dem Flurstück: ${j.map((q) => fremd(q.name)).join('; ')} – prüfen, ob sie die Festsetzungen ändern.` : ''; };
+  const juenger = (p) => { const j = pl.filter((q) => q !== p && (q.datRecht || '') > (p.datRecht || '')); return j.length ? ` ${p.name ? 'Jüngere Pläne' : 'Pläne'} über dem Flurstück: ${j.map((q) => `${fremd(q.name)} (Anteil ${de(q.anteil * 100)} %)`).join('; ')} – prüfen, welche Festsetzungen gelten.` : ''; };
   const pg = planWert('GRZ'), pf = planWert('GFZ');
-  const ocrLeer = pl.length ? `${KE} (OCR ohne Treffer – Planzeichnung prüfen)` : null;
-  z('Maß der Nutzung', 'GRZ laut Bebauungsplan', pg?.text ?? ocrLeer, 'dimensionslos', pg?.quelle || Q.ocr, pg?.plan ? `Fundzeilen und Geltungsbereich in der Plantabelle prüfen; bestätigen mit --grz.${juenger(pg.plan)}` : pl.length ? 'Werte aus der Planzeichnung mit --grz eintragen.' : '');
-  if (!pg && pl.length) Z[Z.length - 1].gefuellt = false;
-  z('Maß der Nutzung', 'GFZ laut Bebauungsplan', pf?.text ?? ocrLeer, 'dimensionslos', pf?.quelle || Q.ocr, pf?.plan ? (pf.zahl == null ? 'Mehrere Werte: oft je Zahl der Vollgeschosse festgesetzt; Fundzeilen in der Plantabelle; bestätigen mit --gfz.' : 'Fundzeile in der Plantabelle prüfen (oft je Zahl der Vollgeschosse festgesetzt); bestätigen mit --gfz.') : '');
-  if (!pf && pl.length) Z[Z.length - 1].gefuellt = false;
+  const ocrLeer = (art) => {
+    if (!pl.length) return null;
+    if (pl.some((p) => p.anteil < 0.5 && p.ocr?.treffer?.some((h) => h.art === art && h.wert))) return `${KE} (OCR-Treffer nur in Plänen mit Anteil unter 50 % – Plantabelle prüfen)`;
+    const lief = pl.filter((p) => /^OCR-Lesung|^OCR ohne Treffer/.test(p.ocr?.status || ''));
+    if (lief.length) return `${KE} (OCR ohne Treffer – Planzeichnung prüfen)`;
+    return `${KE} (OCR nicht durchgeführt: ${[...new Set(pl.map((p) => p.ocr?.status || 'ohne Status'))].join('; ')})`;
+  };
+  const ocrFehl = pl.length && pl.some((p) => /fehlgeschlagen/.test(p.ocr?.status || ''));
+  z('Maß der Nutzung', 'GRZ laut Bebauungsplan', pg?.text ?? ocrLeer('GRZ'), 'dimensionslos', pg?.quelle || Q.ocr, pg?.plan ? `Fundzeilen und Geltungsbereich in der Plantabelle prüfen; bestätigen mit --grz.${juenger(pg.plan)}` : pg?.nutzer ? `Vom Nutzer eingetragen.${juenger({})}` : pl.length ? `Werte aus der Planzeichnung mit --grz eintragen.${pg ? '' : juenger({})}` : '');
+  if (!pg && pl.length) { Z[Z.length - 1].gefuellt = false; Z[Z.length - 1].fehler = !!ocrFehl; }
+  z('Maß der Nutzung', 'GFZ laut Bebauungsplan', pf?.text ?? ocrLeer('GFZ'), 'dimensionslos', pf?.quelle || Q.ocr, pf?.plan ? (pf.zahl == null ? 'Mehrere Werte: oft je Zahl der Vollgeschosse festgesetzt; Fundzeilen in der Plantabelle; bestätigen mit --gfz.' : 'Fundzeile in der Plantabelle prüfen (oft je Zahl der Vollgeschosse festgesetzt); bestätigen mit --gfz.') + juenger(pf.plan) : pf?.nutzer ? `Vom Nutzer eingetragen.${juenger({})}` : pl.length ? `Werte aus der Planzeichnung mit --gfz eintragen.${juenger({})}` : '');
+  if (!pf && pl.length) { Z[Z.length - 1].gefuellt = false; Z[Z.length - 1].fehler = !!ocrFehl; }
   const istH = 'Aus ALKIS-Gebäudegrundflächen auf den Flurstücken; Stellplätze, Zufahrten, Nebenanlagen ohne Gebäudeeigenschaft und unterirdische Anlagen nicht enthalten; Bezug Flurstück, nicht Buchgrundstück.';
   z('Maß der Nutzung', 'Ist-GRZ Hauptgebäude', iw?.grzHaupt != null ? de(iw.grzHaupt, 3) : null, 'dimensionslos (m² Grundfläche je m² Flurstücksfläche)', Q.rechnung, iw ? `${de(iw.haupt, 1)} m² ÷ ${de(iw.bezug, 0)} m². ${istH}` : '');
-  z('Maß der Nutzung', 'Ist-GRZ mit Garagen/Nebengebäuden', iw?.grzMitNeben != null ? de(iw.grzMitNeben, 3) : null, 'dimensionslos', Q.rechnung, iw ? `${de(iw.haupt + iw.neben, 1)} m² ÷ ${de(iw.bezug, 0)} m²; Garagen/Nebengebäude ${de(iw.neben, 1)} m² (Erkennung über die ALKIS-Gebäudefunktion).` : '');
+  z('Maß der Nutzung', 'Ist-GRZ mit Garagen/Nebengebäuden', iw?.grzMitNeben != null ? de(iw.grzMitNeben, 3) : null, 'dimensionslos', Q.rechnung, iw ? `${de(iw.haupt + iw.neben, 1)} m² ÷ ${de(iw.bezug, 0)} m²; Garagen/Nebengebäude ${de(iw.neben - iw.unklar, 1)} m², Gebäude mit unklarer Funktion ${de(iw.unklar, 1)} m² (hier eingerechnet; Erkennung über die ALKIS-Gebäudefunktion). Bauteile wie auskragende Geschossteile sind nicht eingerechnet.` : '');
   z('Maß der Nutzung', 'Ist-GFZ', iw?.gfz != null ? de(iw.gfz, 2) : null, 'dimensionslos', iw?.gfzQuelle?.includes('Nutzer') ? Q.nutzer : Q.rechnung, iw?.gfz != null ? `Grundfläche × Geschosszahl (${iw.gfzQuelle}); Geschosse, nicht Vollgeschosse nach § 20 Abs. 1 BauNVO und HBO.` : 'Geschosszahl fehlt in ALKIS; vom Ortstermin mit --geschosse eintragen.');
   z('Maß der Nutzung', 'Bezugsfläche (amtliche Fläche der Flurstücke unter dem Gebäude)', iw ? de(iw.bezug, 0) : null, 'm²', Q.alkis);
   const ab90 = (pg?.plan?.baunvo?.ab1990) ?? (jung?.baunvo?.ab1990);
-  z('Maß der Nutzung', 'Rahmen nach § 19 Abs. 4 Satz 2 BauNVO für Garagen, Stellplätze, Nebenanlagen', pg?.zahl != null && ab90 ? `GRZ bis ${de(Math.min(pg.zahl * 1.5, 0.8), 2)}` : null, 'dimensionslos', Q.rechnung,
+  z('Maß der Nutzung', 'Rahmen nach § 19 Abs. 4 Satz 2 BauNVO für Garagen, Stellplätze, Nebenanlagen', pg?.zahl != null && ab90 ? `GRZ bis ${de(Math.min(pg.zahl * 1.5, 0.8), 2)}${pg.quelle === Q.ocr ? ' (aus OCR-Lesung, ungeprüft)' : ' (aus Nutzereingabe)'}` : null, 'dimensionslos', Q.rechnung,
     pg?.zahl != null ? (ab90 ? 'Plan-GRZ + 50 %, höchstens 0,8, soweit der Plan nichts anderes festsetzt; gegenüberzustellen ist die Ist-GRZ mit Garagen/Nebengebäuden (ohne Stellplätze/Zufahrten).' : 'Plan vor BauNVO 1990 oder Fassung unklar: Anrechnung nach § 19 Abs. 4 nicht ohne Weiteres anwendbar; gegenüberzustellen ist die Ist-GRZ Hauptgebäude.') : '');
 
   // ---- Schutz und Denkmal
@@ -801,6 +812,7 @@ function zeilen(a) {
   const dmz = (typen, feld, nurGeb) => { const t = dm.filter((d) => typen.includes(d.typ) && (!nurGeb || d.amGebaeude)); return t.length ? t.map((d) => d.name).join('; ') : null; };
   const dmH = 'Die Denkmalkartierung deckt laut LfDH nicht die gesamte Landesfläche ab; fehlt ein Eintrag, folgt daraus nicht, dass kein Denkmal besteht. Maßgeblich ist das Denkmalverzeichnis.';
   z('Schutz und Denkmal', 'Baudenkmal am Gebäude', dmz(['baudenkmal'], 0, true), '–', Q.denkmal, dmH);
+  z('Schutz und Denkmal', 'Baudenkmal auf dem Flurstück, nicht am Gebäude', dm.filter((d) => d.typ === 'baudenkmal' && !d.amGebaeude).map((d) => d.name).join('; ') || null, '–', Q.denkmal);
   z('Schutz und Denkmal', 'Gesamtanlage (Flächendenkmal) auf dem Flurstück', dmz(['flaechendenkmal']), '–', Q.denkmal);
   z('Schutz und Denkmal', 'Archäologisches Denkmal auf dem Flurstück', dmz(['archaeologischesDenkmal']), '–', Q.denkmal);
   z('Schutz und Denkmal', 'Welterbe oder Pufferzone', dmz(['welterbe', 'pufferzone']), '–', Q.denkmal);
@@ -820,7 +832,7 @@ function html(a) {
   const Z = zeilen(a);
   const abschnitte = [...new Set(Z.map((z) => z.abschnitt))];
   const fl = a.flurstuecke?.liste || [];
-  const t = (z) => `<tr class="${z.gefuellt ? '' : 'leer'}"><th scope="row">${esc(z.feld)}</th><td class="w">${z.brw ? `<span class="brw">${esc(z.wert)}</span>` : esc(z.wert)}${z.hinweis ? `<div class="h">${esc(z.hinweis)}</div>` : ''}</td><td>${esc(z.einheit)}</td><td>${quelleHtml(z.quelle)}</td><td>${lizenzHtml(z.quelle)}</td></tr>`;
+  const t = (z) => `<tr class="${z.gefuellt ? '' : 'leer'}"><th scope="row">${esc(z.feld)}</th><td class="w">${z.brw ? `<span class="brw">${esc(z.wert)}</span>` : esc(z.wert)}${z.hinweis ? `<div class="h">${esc(z.hinweis)}</div>` : ''}</td><td${z.brw ? ' class="brwE"' : ''}>${esc(z.einheit)}</td><td>${quelleHtml(z.quelle)}</td><td>${lizenzHtml(z.quelle)}</td></tr>`;
   const flTab = fl.length ? `<table class="fl"><caption>Alle Flurstücke, die das Gebäude berühren</caption><thead><tr><th>Flurstückskennzeichen</th><th>Gemarkung</th><th>Flur</th><th>Flurstück</th><th>amtl. Fläche [m²]</th><th>Überdeckung durch Gebäude [m²]</th><th>Beziehung</th><th>Lagebezeichnung</th><th>Aktualität</th></tr></thead><tbody>${fl.map((f) => `<tr><td>${esc(f.kennz)}</td><td>${esc(f.gemarkung)}</td><td>${esc(f.flur)}</td><td>${esc(f.zaehler)}${f.nenner ? '/' + esc(f.nenner) : ''}</td><td class="n">${de(f.flaeche)}</td><td class="n">${f.ueberdeckung ? de(f.ueberdeckung, 1) : '0'}</td><td>${esc(f.art)}</td><td>${esc(f.lage || KE)}</td><td>${esc(f.aktualit)}</td></tr>`).join('')}</tbody></table><p class="m">Quelle: ${quelleHtml(Q.alkis)} – Lizenz ${lizenzHtml(Q.alkis)}. Überdeckung: ${esc(Q.rechnung.name)}, Rasterweite ${de(a.flurstuecke.raster, 2)} m, Einheit m².</p>` : '';
   const pl = a.bplan?.plaene || [];
   const dmy = (d) => (d ? d.split('-').reverse().join('.') : KE);
@@ -836,7 +848,7 @@ function html(a) {
 <tr><td>Art der Nutzung</td><td>${esc([...new Set(pl.map((p) => p.nutzung).filter(Boolean))].join('; ') || KE)} (Plan-Dienst); ${esc(unterFl.map((f) => f.nutzung).filter(Boolean).join('; ') || KE)} (ALKIS-Nutzung)</td><td>${esc(leer(b26.NUTA_KLART) || KE)}</td></tr>
 <tr><td>Entwicklungszustand</td><td>${KE} (nicht in offenen Daten)</td><td>${esc(leer(b26.ENTW_KLART) || KE)}</td></tr>
 <tr><td>Beitragsrechtlicher Zustand</td><td>${KE} (Auskunft der Gemeinde)</td><td>${esc(leer(b26.BEIT_KLART) || KE)}</td></tr>
-</tbody></table><p class="m">Abweichungen des Grundstücks vom Richtwertgrundstück sind bei der Bodenwertermittlung nach ImmoWertV 2021 (§ 40) zu berücksichtigen; die Akte nimmt keine Anpassung vor. Quelle: ${quelleHtml(Q.boris)} – Lizenz ${lizenzHtml(Q.boris)}.</p>` : '';
+</tbody></table><p class="m">Abweichungen des Grundstücks vom Richtwertgrundstück sind bei der Bodenwertermittlung nach ImmoWertV 2021 (§ 40) zu berücksichtigen; die Akte nimmt keine Anpassung vor. Quellen: Richtwertgrundstück ${quelleHtml(Q.boris)} – Lizenz ${lizenzHtml(Q.boris)}; Fläche und ALKIS-Nutzung ${esc(Q.alkis.name)} – ${lizenzHtml(Q.alkis)}; Ist-GFZ ${esc(Q.rechnung.name)}; GFZ laut Plan und Art der Nutzung: siehe Abschnitt Planungsrecht (OCR: ${esc(Q.ocr.lizenz)}). Einheiten: Fläche in m², GFZ/WGFZ dimensionslos.</p>` : '';
   return `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hausakte – ${esc(a.adresse)}</title>
@@ -871,7 +883,7 @@ const VERBOTEN = [/gutachten/i, /verkehrswert/i, /hochwasserfrei/i, /sicher/i, /
 function pruefeText(s) {
   let fehler = [];
   let t = s.replace(/<span class="brw">([^<]*)<\/span>/g, (m, v) => { if (!/^\d[\d.,]*$/.test(v.trim())) fehler.push('Bodenrichtwert-Format: ' + v); return ' '; });
-  t = t.replace(/<td>EUR\/m² Grundstücksfläche<\/td>/g, '<td></td>').replace(/<[^>]+>/g, ' ');
+  t = t.replace(/<td class="brwE">EUR\/m² Grundstücksfläche<\/td>/g, '<td></td>').replace(/<[^>]+>/g, ' ');
   return fehler.concat(VERBOTEN.filter((r) => r.test(t)).map(String));
 }
 
