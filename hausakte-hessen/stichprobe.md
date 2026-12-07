@@ -1,6 +1,6 @@
 # Stichprobe Hausakte Hessen
 
-Seed 2026, 2026-12-07T22:26:19.858Z, 10 Adressen:
+Seed 2026, 2026-12-07T22:30:46.389Z, 10 Adressen:
 
 1. Tannenweg 7, Herbstein
 2. Am Goldfloß 23, Bad Endbach
@@ -62,7 +62,7 @@ Seed 2026, 2026-12-07T22:26:19.858Z, 10 Adressen:
 | Bodenrichtwert | Sanierungs- oder Entwicklungsgebiet (Richtwertzone) | 0 | 0 |
 | Bodenrichtwert | Zuständiger Ausschuss | 10 | 0 |
 | Bodenrichtwert | Erläuterungen zu den Bodenrichtwerten (PDF) | 10 | 0 |
-| Planungsrecht | Bebauungspläne und Satzungen über den Flurstücken | 0 | 0 |
+| Planungsrecht | Bebauungspläne und Satzungen über den Flurstücken | 0 | 2 |
 | Planungsrecht | Art der baulichen Nutzung laut Plan-Dienst | 0 | 0 |
 | Planungsrecht | Voraussichtlich maßgebliche BauNVO-Fassung (jüngster Plan) | 0 | 0 |
 | Planungsrecht | Flächennutzungsplan (Darstellung) | 0 | 0 |
