@@ -9,7 +9,7 @@
 <li><b>Planungsrecht</b>: Bebauungspläne über dem Flurstück (fest eingebunden: Landkreis Fulda und Vogelsbergkreis; übrige Gemeinden nur, wenn im Katalog des Geoportals Hessen ein Dienst mit offener Lizenz steht – sonst „kein Eintrag“, auch wenn es einen Plan gibt), voraussichtliche BauNVO-Fassung, Links zu Planzeichnung und Begründung</li>
 <li><b>Maß der Nutzung</b>: GRZ/GFZ aus der Planzeichnung per Texterkennung (immer „OCR-Lesung, ungeprüft“), Ist-GRZ aus ALKIS (Hauptgebäude und mit Nebengebäuden), Ist-GFZ, sobald die Geschosszahl bekannt ist</li>
 <li><b>Lage</b>: Hochwasser HQ100/HQextrem, Starkregen, Umgebungslärm, Denkmal, Überschwemmungs- und Wasserschutzgebiete</li>
-<li><b>Solar-Kataster</b> – nur zur internen Information (keine offene Lizenz), gehört nicht ins Gutachten</li>
+<li><b>Solar-Kataster</b> (LandesEnergieAgentur Hessen): Eignung der Dachflächen, Globalstrahlung, Modulfläche, möglicher Stromertrag – keine offene Lizenz, deshalb nur für uns; nicht an Auftraggeber weitergeben und nicht ins Gutachten übernehmen</li>
 </ul>
 
 <h3>1. Skill einrichten (einmalig)</h3>
@@ -31,15 +31,15 @@
 <ul>
 <li>„mit GRZ 0,4 und GFZ 0,7“ – wenn du die Werte selbst aus der Planzeichnung abgelesen hast (ersetzt die OCR-Lesung, steht dann als „vom Nutzer eingetragen“ drin)</li>
 <li>„mit 2 Geschossen“ – Geschosszahl vom Ortstermin; dann rechnet die Akte die Ist-GFZ</li>
-<li>„ohne Solar“ – für eine Fassung, die du an Dritte weitergeben möchtest</li>
+<li>„ohne Solar“ – nur, falls du eine Fassung an Auftraggeber oder andere Dritte weitergeben möchtest; für dich selbst bleibt das Solar-Kataster immer drin</li>
 </ul>
 
 <h3>3. Einbindung ins Gutachten-Cockpit</h3>
 <p>Eine automatische Übergabe ins Cockpit gibt es noch nicht. Bis dahin bitte so arbeiten:</p>
 <ol>
-<li><b>Vor dem Laden des Projekts</b> die Hausakte zur Adresse erzeugen und unter <b>S:\Projekte\&lt;Projektnummer&gt;\Wertermittlung</b> als „Hausakte_&lt;Projektnummer&gt;.html“ ablegen, damit sie zur Akte gehört. Für diese Ablage die Akte <b>„ohne Solar“</b> erzeugen.</li>
+<li><b>Vor dem Laden des Projekts</b> die Hausakte zur Adresse erzeugen und unter <b>S:\Projekte\&lt;Projektnummer&gt;\Wertermittlung</b> als „Hausakte_&lt;Projektnummer&gt;.html“ ablegen, damit sie zur Akte gehört. Die abgelegte Akte enthält das Solar-Kataster; sie ist nur für uns und geht nicht an Auftraggeber.</li>
 <li><b>Masken-Schritt 2 „Lage &amp; Markt“</b>: Hochwasser, Starkregen, Lärm, Denkmal und Schutzgebiete aus der Akte als Entwurf übernehmen, Quelle mit angeben (Abschnitt „Prüfung von Naturgefahren“).</li>
-<li><b>Masken-Schritt 4 „Ortstermin“</b>: Geschosszahl vor Ort feststellen und die Akte mit „mit X Geschossen“ (und „ohne Solar“) neu erzeugen – erst dann gibt es eine Ist-GFZ. Die abgelegte Hausakte_&lt;Projektnummer&gt;.html durch die neue Fassung ersetzen. Achtung: Die Ist-GFZ rechnet mit Geschossen, nicht mit Vollgeschossen nach HBO.</li>
+<li><b>Masken-Schritt 4 „Ortstermin“</b>: Geschosszahl vor Ort feststellen und die Akte mit „mit X Geschossen“ neu erzeugen – erst dann gibt es eine Ist-GFZ. Die abgelegte Hausakte_&lt;Projektnummer&gt;.html durch die neue Fassung ersetzen (wieder mit Solar-Kataster). Achtung: Die Ist-GFZ rechnet mit Geschossen, nicht mit Vollgeschossen nach HBO.</li>
 <li><b>Masken-Schritt 5 „Bodenwert“</b>: Den Bodenrichtwert aus „📍 Adresse → BORIS abrufen“ mit der Hausakte abgleichen (Stichtag, Zone). „Flurstück (Vorschlag, nachrichtlich)“ mit der Flurstückstabelle und „Bebauungsplan (Hinweis)“ mit der Plantabelle der Akte prüfen. Die Gegenüberstellung Grundstück / Richtwertgrundstück zeigt, wo Anpassungen nötig sein können – die Anpassung selbst bleibt deine Entscheidung.</li>
 <li><b>Kennzeichnung im Cockpit</b>: Werte aus der Akte als „Entwurf aus Quelle“; GRZ/GFZ aus der OCR als „Vorschlag – SV-Entscheidung offen“, bis du sie in der Planzeichnung geprüft hast. Hast du die Werte selbst eingetragen, steht in der Akte „vom Nutzer eingetragen“ – im Cockpit dann „übernommen“.</li>
 </ol>

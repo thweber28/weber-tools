@@ -15,3 +15,7 @@
 - Freigegeben: Auftrag aus PLAN-bplan.md Abschnitt 1; Bodenrichtwert direkt in der Akte (Stichtage 01.01.2026 und 01.01.2024); Abweichungen zum Richtwertgrundstück nur auflisten; Quellen Prio 1 vor Prio 2; Stichprobe um die neuen Zeilen erweitert.
 - B-Plan-Dienste: Landkreis Fulda und Vogelsbergkreis fest eingebunden (CC0); übrige Gemeinden über den Katalog des Geoportals Hessen nur mit offener Lizenz.
 - Dienste, die automatisierte Abrufe ablehnen (z. B. HTTP 403), werden nicht umgangen; die Akte nennt den Befund.
+
+## Solar-Kataster für Carmen (Korrektur 2026-12-07)
+- Carmen gehört zum Büro und ist keine Dritte. Akten und Mails für sie immer **mit** Solar-Kataster, auch die Ablagekopie unter S:\Projekte\<Nr>\Wertermittlung.
+- `--ohne-solar` nur für Fassungen, die an Auftraggeber oder andere Dritte gehen (keine offene Lizenz).
