@@ -6,7 +6,7 @@
 //   node hausakte.mjs --stichprobe 10 [--seed 2026]
 //
 // Ablauf: Adresspunkt (Hauskoordinaten Hessen) -> Gebäude + Flurstücke (ALKIS vereinfacht)
-// -> am Gebäude: Hochwasser HQ100/HQextrem (HLNUG), Starkregen (BKG + HLNUG),
+// -> am Gebäude: Hochwasser HQ100/HQextrem (HLNUG), Starkregen (BKG),
 //    Umgebungslärm 2022 (HLNUG), Solar-Kataster Hessen (LEA; NICHT offen lizenziert, auf ausdrücklichen
 //    Wunsch abgefragt; abschalten mit --ohne-solar).
 
@@ -26,14 +26,14 @@ const Q = {
     name: 'Hauskoordinaten Hessen (WFS HE Koordinate HK Flst Lage, Layer hako)',
     stelle: 'Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG)',
     url: 'https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-data.ows',
-    lizenz: 'Datenlizenz Deutschland – Zero – 2.0 (§ 24 HVGG: Nutzung ohne Einschränkung oder Bedingung)',
+    lizenz: 'Datenlizenz Deutschland – Zero – 2.0 (§ 18 HVGG: Nutzung ohne Einschränkung oder Bedingung; § 24 HVGG: kostenfrei)',
     lizenzUrl: 'https://www.govdata.de/dl-de/zero-2-0',
   },
   alkis: {
     name: 'ALKIS Hessen vereinfacht (WFS HE ALKIS Vereinfacht: GebaeudeBauwerk, Flurstueck)',
     stelle: 'Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG)',
     url: 'https://www.gds.hessen.de/wfs2/aaa-suite/cgi-bin/alkis/vereinf/wfs',
-    lizenz: 'Datenlizenz Deutschland – Zero – 2.0 (§ 24 HVGG: Nutzung ohne Einschränkung oder Bedingung)',
+    lizenz: 'Datenlizenz Deutschland – Zero – 2.0 (§ 18 HVGG: Nutzung ohne Einschränkung oder Bedingung; § 24 HVGG: kostenfrei)',
     lizenzUrl: 'https://www.govdata.de/dl-de/zero-2-0',
   },
   hwFlaeche: {
@@ -444,7 +444,7 @@ table.fl{margin-top:14px;font-size:13px}caption{text-align:left;font-weight:600;
 <p class="m">Zusammengestellt aus offenen Daten des Landes Hessen und des Bundes${MIT_SOLAR ? '; Ausnahme: Abschnitt Solar (Solar-Kataster Hessen, keine offene Lizenz, auf Wunsch abgefragt)' : ''} · abgerufen ${esc(new Date(a.abgerufen).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' }))} · Prüfpunkte am Gebäude: ${a.pruefpunkte ?? KE} (innen sowie 2 m außerhalb des Umrings).</p>
 ${a.mehrdeutig?.length ? `<div class="box">Mehrere Adresspunkte passen, verwendet wurde der erste: ${esc(a.mehrdeutig.join(' · '))}</div>` : ''}
 ${a.fehler.length ? `<div class="box">Nicht abrufbar: ${esc(a.fehler.join(' · '))}</div>` : ''}
-${abschnitte.map((ab) => `<h2>${esc(ab)}</h2><table><thead><tr><th>Merkmal</th><th>Wert</th><th>Einheit</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>${Z.filter((z) => z.abschnitt === ab).map(t).join('')}</tbody></table>${ab === 'Flurstücke' ? flTab : ''}`).join('\n')}
+${abschnitte.map((ab) => `<h2>${esc(ab)}${ab === 'Solar' ? ' – keine offene Lizenz' : ''}</h2><table><thead><tr><th>Merkmal</th><th>Wert</th><th>Einheit</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>${Z.filter((z) => z.abschnitt === ab).map(t).join('')}</tbody></table>${ab === 'Flurstücke' ? flTab : ''}`).join('\n')}
 <h2>Lesehinweise</h2>
 <div class="box"><p><strong>Einheiten:</strong> Hochwasser (HLNUG) und Starkregen (BKG) stammen aus verschiedenen Modellen mit eigenen Klassengrenzen. Beide liefern Wassertiefen in Zentimetern; die HLNUG-Klassen sind 1–50 / 51–100 / 101–200 / 201–400 / über 400 cm, die BKG-Klassen &lt; 10 / 10–30 / 30–50 / 50–100 / 100–200 / 200–400 / ≥ 400 cm. Lärmwerte sind A-bewertete Pegel in dB(A).</p>
 <p><strong>„${KE}“</strong> heißt: Der Dienst liefert an dieser Stelle keinen Wert. Daraus folgt keine Aussage über eine fehlende Gefährdung. Die Lärmkartierung 2022 des HLNUG erfasst nur ausgewählte Straßen, Stadtbahnen, IED-Anlagen und den Flughafen Frankfurt; Hauptverkehrsstraßen in Ballungsräumen kartieren die Städte, Schienenwege des Bundes das Eisenbahn-Bundesamt.</p>
