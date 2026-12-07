@@ -470,9 +470,9 @@ async function denkmal(geb, flPolys) {
       srsName: 'EPSG:25832', bbox: `${x0 - 2},${y0 - 2},${x1 + 2},${y1 + 2},EPSG:25832`, count: '50' }));
     for (const f of d.features || []) {
       const P = geojsonPolys(f.geometry);
-      const pt = f.geometry?.type === 'Point' ? f.geometry.coordinates : null;
-      const amGeb = P.length ? overlapArea(geb.geom, P) : pt && inPolys(pt[0], pt[1], geb.geom) ? 1 : 0;
-      const amFl = P.length ? overlapArea(ref, P) : pt && inPolys(pt[0], pt[1], ref) ? 1 : 0;
+      const pts = f.geometry?.type === 'Point' ? [f.geometry.coordinates] : f.geometry?.type === 'MultiPoint' ? f.geometry.coordinates : [];
+      const amGeb = P.length ? overlapArea(geb.geom, P) : pts.some((q) => inPolys(q[0], q[1], geb.geom)) ? 1 : 0;
+      const amFl = P.length ? overlapArea(ref, P) : pts.some((q) => inPolys(q[0], q[1], ref)) ? 1 : 0;
       if (amGeb >= 1 || amFl >= 1) res.push({ typ, label, name: fremd((f.properties?.siteName || '').trim()), link: f.properties?.publicationSource || '', amGebaeude: amGeb >= 1, flaeche: amFl });
     }
   }
@@ -749,9 +749,9 @@ function zeilen(a) {
   const brw = (k) => a.boris?.[k]?.[0];
   const brwZahl = (f) => (f ? f.BRW.replace(/\s*(EUR|€)\s*\/\s*m²\s*$/, '') : null);
   const b26 = brw('s2026'), b24 = brw('s2024');
-  const zonenHinweis = (k) => (a.boris?.[k]?.length > 1 ? `Am Adresspunkt liegen ${a.boris[k].length} Richtwertzonen übereinander: ${a.boris[k].map((f) => `${brwZahl(f)} (${f.NUTA_KLART || f.ENTW_KLART})`).join('; ')} – Einheit wie in dieser Zeile.` : '');
-  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2026', brwZahl(b26), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b26?.WNUM || KE}; gilt für das Richtwertgrundstück der Zone, nicht ohne Weiteres für dieses Grundstück.`, zonenHinweis('s2026')].filter(Boolean).join(' ')); Z[Z.length - 1].brw = !!b26;
-  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2024 (Vergleich)', brwZahl(b24), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b24?.WNUM || KE}; Richtwertgrundstück 2024: WGFZ ${leer(b24?.WGFZ) || KE}, Fläche ${leer(b24?.FLAE) || KE}, ${leer(b24?.NUTA_KLART) || KE}.`, zonenHinweis('s2024')].filter(Boolean).join(' ')); Z[Z.length - 1].brw = !!b24;
+  const zonenHinweis = (k) => (a.boris?.[k]?.length > 1 ? `Am Adresspunkt liegen ${a.boris[k].length} Richtwertzonen übereinander: Zonen ${a.boris[k].map((f) => `${f.WNUM} (${f.NUTA_KLART || f.ENTW_KLART})`).join('; ')}; angezeigt ist die erste, die übrigen Werte siehe BORIS Hessen.` : '');
+  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2026', brwZahl(b26), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b26?.WNUM || KE}; gilt für das Richtwertgrundstück der Zone, nicht ohne Weiteres für dieses Grundstück.`, zonenHinweis('s2026')].filter(Boolean).join(' ')); Object.assign(Z[Z.length - 1], { brw: !!b26, brwE: true });
+  z('Bodenrichtwert', 'Bodenrichtwert zum 01.01.2024 (Vergleich)', brwZahl(b24), 'EUR/m² Grundstücksfläche', Q.boris, [`Zone ${b24?.WNUM || KE}; Richtwertgrundstück 2024: WGFZ ${leer(b24?.WGFZ) || KE}, Fläche ${leer(b24?.FLAE) || KE}, ${leer(b24?.NUTA_KLART) || KE}.`, zonenHinweis('s2024')].filter(Boolean).join(' ')); Object.assign(Z[Z.length - 1], { brw: !!b24, brwE: true });
   z('Bodenrichtwert', 'Entwicklungszustand der Richtwertzone', leer(b26?.ENTW_KLART), '–', Q.boris, '§ 3 ImmoWertV 2021');
   z('Bodenrichtwert', 'Beitragsrechtlicher Zustand der Richtwertzone', leer(b26?.BEIT_KLART), '–', Q.boris, 'Zustand der Zone; für das Grundstück selbst gilt die Auskunft der Gemeinde (§ 5 Abs. 2 ImmoWertV 2021).');
   z('Bodenrichtwert', 'Art der Nutzung des Richtwertgrundstücks', leer(b26?.NUTA_KLART), '–', Q.boris);
@@ -790,7 +790,8 @@ function zeilen(a) {
     if (!pl.length) return null;
     if (pl.some((p) => p.anteil < 0.5 && p.ocr?.treffer?.some((h) => h.art === art && h.wert))) return `${KE} (OCR-Treffer nur in Plänen mit Anteil unter 50 % – Plantabelle prüfen)`;
     const lief = pl.filter((p) => /^OCR-Lesung|^OCR ohne Treffer/.test(p.ocr?.status || ''));
-    if (lief.length) return `${KE} (OCR ohne Treffer – Planzeichnung prüfen)`;
+    const nicht = pl.filter((p) => !lief.includes(p)).map((p) => `${fremd(p.name)}: ${p.ocr?.status || 'ohne Status'}`);
+    if (lief.length) return `${KE} (OCR ohne Treffer – Planzeichnung prüfen${nicht.length ? `; nicht gelesen: ${nicht.join('; ')}` : ''})`;
     return `${KE} (OCR nicht durchgeführt: ${[...new Set(pl.map((p) => p.ocr?.status || 'ohne Status'))].join('; ')})`;
   };
   const ocrFehl = pl.length && pl.some((p) => /fehlgeschlagen/.test(p.ocr?.status || ''));
@@ -832,7 +833,7 @@ function html(a) {
   const Z = zeilen(a);
   const abschnitte = [...new Set(Z.map((z) => z.abschnitt))];
   const fl = a.flurstuecke?.liste || [];
-  const t = (z) => `<tr class="${z.gefuellt ? '' : 'leer'}"><th scope="row">${esc(z.feld)}</th><td class="w">${z.brw ? `<span class="brw">${esc(z.wert)}</span>` : esc(z.wert)}${z.hinweis ? `<div class="h">${esc(z.hinweis)}</div>` : ''}</td><td${z.brw ? ' class="brwE"' : ''}>${esc(z.einheit)}</td><td>${quelleHtml(z.quelle)}</td><td>${lizenzHtml(z.quelle)}</td></tr>`;
+  const t = (z) => `<tr class="${z.gefuellt ? '' : 'leer'}"><th scope="row">${esc(z.feld)}</th><td class="w">${z.brw ? `<span class="brw">${esc(z.wert)}</span>` : esc(z.wert)}${z.hinweis ? `<div class="h">${esc(z.hinweis)}</div>` : ''}</td><td${z.brwE ? ' class="brwE"' : ''}>${esc(z.einheit)}</td><td>${quelleHtml(z.quelle)}</td><td>${lizenzHtml(z.quelle)}</td></tr>`;
   const flTab = fl.length ? `<table class="fl"><caption>Alle Flurstücke, die das Gebäude berühren</caption><thead><tr><th>Flurstückskennzeichen</th><th>Gemarkung</th><th>Flur</th><th>Flurstück</th><th>amtl. Fläche [m²]</th><th>Überdeckung durch Gebäude [m²]</th><th>Beziehung</th><th>Lagebezeichnung</th><th>Aktualität</th></tr></thead><tbody>${fl.map((f) => `<tr><td>${esc(f.kennz)}</td><td>${esc(f.gemarkung)}</td><td>${esc(f.flur)}</td><td>${esc(f.zaehler)}${f.nenner ? '/' + esc(f.nenner) : ''}</td><td class="n">${de(f.flaeche)}</td><td class="n">${f.ueberdeckung ? de(f.ueberdeckung, 1) : '0'}</td><td>${esc(f.art)}</td><td>${esc(f.lage || KE)}</td><td>${esc(f.aktualit)}</td></tr>`).join('')}</tbody></table><p class="m">Quelle: ${quelleHtml(Q.alkis)} – Lizenz ${lizenzHtml(Q.alkis)}. Überdeckung: ${esc(Q.rechnung.name)}, Rasterweite ${de(a.flurstuecke.raster, 2)} m, Einheit m².</p>` : '';
   const pl = a.bplan?.plaene || [];
   const dmy = (d) => (d ? d.split('-').reverse().join('.') : KE);
@@ -848,7 +849,7 @@ function html(a) {
 <tr><td>Art der Nutzung</td><td>${esc([...new Set(pl.map((p) => p.nutzung).filter(Boolean))].join('; ') || KE)} (Plan-Dienst); ${esc(unterFl.map((f) => f.nutzung).filter(Boolean).join('; ') || KE)} (ALKIS-Nutzung)</td><td>${esc(leer(b26.NUTA_KLART) || KE)}</td></tr>
 <tr><td>Entwicklungszustand</td><td>${KE} (nicht in offenen Daten)</td><td>${esc(leer(b26.ENTW_KLART) || KE)}</td></tr>
 <tr><td>Beitragsrechtlicher Zustand</td><td>${KE} (Auskunft der Gemeinde)</td><td>${esc(leer(b26.BEIT_KLART) || KE)}</td></tr>
-</tbody></table><p class="m">Abweichungen des Grundstücks vom Richtwertgrundstück sind bei der Bodenwertermittlung nach ImmoWertV 2021 (§ 40) zu berücksichtigen; die Akte nimmt keine Anpassung vor. Quellen: Richtwertgrundstück ${quelleHtml(Q.boris)} – Lizenz ${lizenzHtml(Q.boris)}; Fläche und ALKIS-Nutzung ${esc(Q.alkis.name)} – ${lizenzHtml(Q.alkis)}; Ist-GFZ ${esc(Q.rechnung.name)}; GFZ laut Plan und Art der Nutzung: siehe Abschnitt Planungsrecht (OCR: ${esc(Q.ocr.lizenz)}). Einheiten: Fläche in m², GFZ/WGFZ dimensionslos.</p>` : '';
+</tbody></table><p class="m">Abweichungen des Grundstücks vom Richtwertgrundstück sind bei der Bodenwertermittlung nach ImmoWertV 2021 (§ 40) zu berücksichtigen; die Akte nimmt keine Anpassung vor. Quellen: Richtwertgrundstück ${quelleHtml(Q.boris)} – Lizenz ${lizenzHtml(Q.boris)}; Fläche und ALKIS-Nutzung ${esc(Q.alkis.name)} – ${lizenzHtml(Q.alkis)}; Ist-GFZ ${esc(Q.rechnung.name)}; Art der Nutzung laut Plan-Dienst: ${esc((a.bplan?.dienst || Q.katalog).name)} – ${lizenzHtml(a.bplan?.dienst || Q.katalog)}; GFZ laut Plan: ${esc(Q.ocr.name)} – ${esc(Q.ocr.lizenz)} bzw. Nutzereingabe. Einheiten: Fläche in m², GFZ/WGFZ dimensionslos.</p>` : '';
   return `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hausakte – ${esc(a.adresse)}</title>
