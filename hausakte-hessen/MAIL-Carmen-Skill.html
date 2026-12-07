@@ -1,0 +1,57 @@
+<p>Hallo Carmen,</p>
+
+<p>im Anhang findest du den neuen Skill <b>„hausakte-hessen“</b>. Er stellt zu einer hessischen Adresse eine Hausakte aus offenen Daten zusammen – als Grundlage für deine Wertermittlungen im Gutachten-Cockpit. Die Akte selbst bewertet nichts; jede Zahl steht mit Einheit, Quelle und Lizenz drin.</p>
+
+<h3>Was die Hausakte liefert</h3>
+<ul>
+<li><b>Adresse, Gebäude, Flurstücke</b> (ALKIS): Gebäude-ID, Grundfläche, alle Flurstücke unter dem Gebäude mit amtlicher Fläche</li>
+<li><b>Bodenrichtwert</b> (BORIS Hessen) zum 01.01.2026 und 01.01.2024 mit Zone, Entwicklungszustand, beitragsrechtlichem Zustand, Art der Nutzung, WGFZ und Fläche des Richtwertgrundstücks – plus Gegenüberstellung Grundstück / Richtwertgrundstück (ohne Umrechnung)</li>
+<li><b>Planungsrecht</b>: Bebauungspläne über dem Flurstück (fest eingebunden: Landkreis Fulda und Vogelsbergkreis; übrige Gemeinden nur, wenn im Katalog des Geoportals Hessen ein Dienst mit offener Lizenz steht – sonst „kein Eintrag“, auch wenn es einen Plan gibt), voraussichtliche BauNVO-Fassung, Links zu Planzeichnung und Begründung</li>
+<li><b>Maß der Nutzung</b>: GRZ/GFZ aus der Planzeichnung per Texterkennung (immer „OCR-Lesung, ungeprüft“), Ist-GRZ aus ALKIS (Hauptgebäude und mit Nebengebäuden), Ist-GFZ, sobald die Geschosszahl bekannt ist</li>
+<li><b>Lage</b>: Hochwasser HQ100/HQextrem, Starkregen, Umgebungslärm, Denkmal, Überschwemmungs- und Wasserschutzgebiete</li>
+<li><b>Solar-Kataster</b> – nur zur internen Information (keine offene Lizenz), gehört nicht ins Gutachten</li>
+</ul>
+
+<h3>1. Skill einrichten (einmalig)</h3>
+<ol>
+<li>Anhang <b>hausakte-hessen.zip</b> speichern (nicht entpacken).</li>
+<li>In claude.ai: <b>Einstellungen → Skills</b> (je nach Ansicht unter „Funktionen“) → Skill hochladen → die ZIP-Datei wählen und aktivieren.</li>
+<li>Der Skill braucht eine Umgebung, in der Claude Programme ausführen und ins Internet zugreifen darf (Claude Code oder Code-Ausführung in claude.ai mit freigegebenem Netzwerkzugriff). Scheitern die Abrufe in claude.ai, bitte über Claude Code arbeiten. Außerdem nötig: Node.js ab Version 20.</li>
+<li>Für das Auslesen der Bebauungspläne (OCR) müssen auf dem Rechner die Programme <i>pdftoppm</i> und <i>tesseract</i> installiert sein. Fehlen sie, entsteht die Akte trotzdem, nur ohne GRZ/GFZ aus dem Plan – das steht dann so in der Akte.</li>
+</ol>
+
+<h3>2. Skill aufrufen</h3>
+<p>Einfach in normaler Sprache, z. B.:</p>
+<ul>
+<li>„Erstelle die Hausakte für Weyherser Weg 44, 36093 Künzell.“</li>
+<li>„Hol mir Bodenrichtwert und Bebauungsplan zu Lindenstraße 5, 36037 Fulda.“ (immer „Straße Nr, PLZ Ort“)</li>
+</ul>
+<p>Claude erkennt den Skill auch ohne das Wort „Hausakte“, wenn es um Bodenrichtwert, GRZ/GFZ oder Grundlagen der Wertermittlung zu einer hessischen Adresse geht. Ergebnis ist die Seite <b>hausakte.html</b>; Claude nennt dir den Speicherort bzw. stellt sie dir zum Herunterladen bereit.</p>
+<p>Zusätze, die du mit dazuschreiben kannst (Claude setzt sie in die Skill-Optionen <i>--grz</i>, <i>--gfz</i>, <i>--geschosse</i>, <i>--ohne-solar</i> um; im Zweifel die Option ausdrücklich nennen):</p>
+<ul>
+<li>„mit GRZ 0,4 und GFZ 0,7“ – wenn du die Werte selbst aus der Planzeichnung abgelesen hast (ersetzt die OCR-Lesung, steht dann als „vom Nutzer eingetragen“ drin)</li>
+<li>„mit 2 Geschossen“ – Geschosszahl vom Ortstermin; dann rechnet die Akte die Ist-GFZ</li>
+<li>„ohne Solar“ – für eine Fassung, die du an Dritte weitergeben möchtest</li>
+</ul>
+
+<h3>3. Einbindung ins Gutachten-Cockpit</h3>
+<p>Eine automatische Übergabe ins Cockpit gibt es noch nicht. Bis dahin bitte so arbeiten:</p>
+<ol>
+<li><b>Vor dem Laden des Projekts</b> die Hausakte zur Adresse erzeugen und unter <b>S:\Projekte\&lt;Projektnummer&gt;\Wertermittlung</b> als „Hausakte_&lt;Projektnummer&gt;.html“ ablegen, damit sie zur Akte gehört. Für diese Ablage die Akte <b>„ohne Solar“</b> erzeugen.</li>
+<li><b>Masken-Schritt 2 „Lage &amp; Markt“</b>: Hochwasser, Starkregen, Lärm, Denkmal und Schutzgebiete aus der Akte als Entwurf übernehmen, Quelle mit angeben (Abschnitt „Prüfung von Naturgefahren“).</li>
+<li><b>Masken-Schritt 4 „Ortstermin“</b>: Geschosszahl vor Ort feststellen und die Akte mit „mit X Geschossen“ (und „ohne Solar“) neu erzeugen – erst dann gibt es eine Ist-GFZ. Die abgelegte Hausakte_&lt;Projektnummer&gt;.html durch die neue Fassung ersetzen. Achtung: Die Ist-GFZ rechnet mit Geschossen, nicht mit Vollgeschossen nach HBO.</li>
+<li><b>Masken-Schritt 5 „Bodenwert“</b>: Den Bodenrichtwert aus „📍 Adresse → BORIS abrufen“ mit der Hausakte abgleichen (Stichtag, Zone). „Flurstück (Vorschlag, nachrichtlich)“ mit der Flurstückstabelle und „Bebauungsplan (Hinweis)“ mit der Plantabelle der Akte prüfen. Die Gegenüberstellung Grundstück / Richtwertgrundstück zeigt, wo Anpassungen nötig sein können – die Anpassung selbst bleibt deine Entscheidung.</li>
+<li><b>Kennzeichnung im Cockpit</b>: Werte aus der Akte als „Entwurf aus Quelle“; GRZ/GFZ aus der OCR als „Vorschlag – SV-Entscheidung offen“, bis du sie in der Planzeichnung geprüft hast. Hast du die Werte selbst eingetragen, steht in der Akte „vom Nutzer eingetragen“ – im Cockpit dann „übernommen“.</li>
+</ol>
+
+<h3>Worauf du achten musst</h3>
+<ul>
+<li><b>OCR-Werte immer in der Planzeichnung prüfen</b> (Link steht in der Plantabelle). Alte Scans werden oft gar nicht oder falsch gelesen.</li>
+<li><b>Mehrere Pläne über einem Flurstück</b>: Die Akte listet sie chronologisch und weist auf jüngere Pläne hin. Welche Festsetzung gilt, musst du anhand der Pläne entscheiden; die Wirksamkeit bestätigt nur die Gemeinde.</li>
+<li><b>„kein Eintrag“</b> heißt nur, dass der Dienst nichts liefert – nicht, dass es z. B. kein Denkmal oder keine Gefährdung gibt.</li>
+<li><b>Nicht enthalten</b> sind Grundbuch, Baulasten, Bauakte, Altlasten, Erschließungsbeitragsauskunft, Kaufpreissammlung und Mietverträge – die bleiben wie bisher deine Recherche.</li>
+</ul>
+
+<p>Ein Beispiel (Weyherser Weg 44, Künzell) zeige ich dir gern am Bildschirm. Wenn dir beim Testen etwas auffällt, schreib es mir – insbesondere, welche Werte du im Cockpit gern direkt übernommen hättest. Daraus entscheiden wir, ob sich eine automatische Übergabe lohnt.</p>
+
+<p>Viele Grüße</p>
