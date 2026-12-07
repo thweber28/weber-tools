@@ -1,6 +1,6 @@
 # Stichprobe Hausakte Hessen
 
-Seed 2026, 2026-12-07T22:30:46.389Z, 10 Adressen:
+Seed 2026, 2026-12-07T22:37:44.747Z, 10 Adressen:
 
 1. Tannenweg 7, Herbstein
 2. Am Goldfloß 23, Bad Endbach
@@ -74,6 +74,7 @@ Seed 2026, 2026-12-07T22:30:46.389Z, 10 Adressen:
 | Maß der Nutzung | Bezugsfläche (amtliche Fläche der Flurstücke unter dem Gebäude) | 10 | 0 |
 | Maß der Nutzung | Rahmen nach § 19 Abs. 4 Satz 2 BauNVO für Garagen, Stellplätze, Nebenanlagen | 0 | 0 |
 | Schutz und Denkmal | Baudenkmal am Gebäude | 0 | 0 |
+| Schutz und Denkmal | Baudenkmal auf dem Flurstück, nicht am Gebäude | 0 | 0 |
 | Schutz und Denkmal | Gesamtanlage (Flächendenkmal) auf dem Flurstück | 0 | 0 |
 | Schutz und Denkmal | Archäologisches Denkmal auf dem Flurstück | 0 | 0 |
 | Schutz und Denkmal | Welterbe oder Pufferzone | 0 | 0 |

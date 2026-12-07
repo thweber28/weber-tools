@@ -1,7 +1,7 @@
 [
  {
   "adresse": "Tannenweg 7, Herbstein",
-  "abgerufen": "2026-12-07T22:28:50.037Z",
+  "abgerufen": "2026-12-07T22:35:47.254Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Tannenweg",
@@ -232,6 +232,7 @@
    "bezug": 1119,
    "haupt": 224.9375,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.2010165326184093,
    "grzMitNeben": 0.2010165326184093,
    "gfz": null,
@@ -267,7 +268,7 @@
  },
  {
   "adresse": "Am Goldfloß 23, Bad Endbach",
-  "abgerufen": "2026-12-07T22:29:00.966Z",
+  "abgerufen": "2026-12-07T22:35:58.412Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Am Goldfloß",
@@ -507,6 +508,7 @@
    "bezug": 724,
    "haupt": 94,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.1298342541436464,
    "grzMitNeben": 0.1298342541436464,
    "gfz": null,
@@ -534,7 +536,7 @@
  },
  {
   "adresse": "Hundertmorgenring 69, Mörfelden-Walldorf",
-  "abgerufen": "2026-12-07T22:29:13.990Z",
+  "abgerufen": "2026-12-07T22:36:11.465Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Hundertmorgenring",
@@ -783,6 +785,7 @@
    "bezug": 406,
    "haupt": 127,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.312807881773399,
    "grzMitNeben": 0.312807881773399,
    "gfz": null,
@@ -810,7 +813,7 @@
  },
  {
   "adresse": "Viesebecker Straße 7, Volkmarsen",
-  "abgerufen": "2026-12-07T22:29:22.806Z",
+  "abgerufen": "2026-12-07T22:36:20.003Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Viesebecker Straße",
@@ -1050,6 +1053,7 @@
    "bezug": 1249,
    "haupt": 484.125,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.3876100880704564,
    "grzMitNeben": 0.3876100880704564,
    "gfz": null,
@@ -1133,7 +1137,7 @@
  },
  {
   "adresse": "Gillgarten 5, Weilrod",
-  "abgerufen": "2026-12-07T22:29:31.320Z",
+  "abgerufen": "2026-12-07T22:36:29.168Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Gillgarten",
@@ -1363,6 +1367,7 @@
    "bezug": 634,
    "haupt": 115.6875,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.1824723974763407,
    "grzMitNeben": 0.1824723974763407,
    "gfz": null,
@@ -1406,7 +1411,7 @@
  },
  {
   "adresse": "Bogenstraße 40, Hanau (historisch)",
-  "abgerufen": "2026-12-07T22:29:41.806Z",
+  "abgerufen": "2026-12-07T22:36:39.296Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Bogenstraße",
@@ -1645,6 +1650,7 @@
    "bezug": 913,
    "haupt": 121.0625,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.1325985761226725,
    "grzMitNeben": 0.1325985761226725,
    "gfz": null,
@@ -1688,7 +1694,7 @@
  },
  {
   "adresse": "Heinrich-Heine-Straße 41, Marburg",
-  "abgerufen": "2026-12-07T22:29:53.119Z",
+  "abgerufen": "2026-12-07T22:36:50.335Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Heinrich-Heine-Straße",
@@ -1949,6 +1955,7 @@
    "bezug": 1255,
    "haupt": 169.8125,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.13530876494023905,
    "grzMitNeben": 0.13530876494023905,
    "gfz": null,
@@ -1976,7 +1983,7 @@
  },
  {
   "adresse": "Lindenweg 35, Eschwege",
-  "abgerufen": "2026-12-07T22:30:20.690Z",
+  "abgerufen": "2026-12-07T22:37:18.324Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Lindenweg",
@@ -2229,6 +2236,7 @@
    "bezug": 2020,
    "haupt": 145.75,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.07215346534653465,
    "grzMitNeben": 0.07215346534653465,
    "gfz": null,
@@ -2248,7 +2256,7 @@
  },
  {
   "adresse": "Wilhelm-Leuschner-Straße 43, Riedstadt",
-  "abgerufen": "2026-12-07T22:30:29.707Z",
+  "abgerufen": "2026-12-07T22:37:27.357Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Wilhelm-Leuschner-Straße",
@@ -2495,6 +2503,7 @@
    "bezug": 2583,
    "haupt": 1304.75,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.5051296941540844,
    "grzMitNeben": 0.5051296941540844,
    "gfz": null,
@@ -2594,7 +2603,7 @@
  },
  {
   "adresse": "Beethovenstraße 69, Obertshausen",
-  "abgerufen": "2026-12-07T22:30:37.887Z",
+  "abgerufen": "2026-12-07T22:37:35.780Z",
   "fehler": [],
   "eingabe": {
    "strasse": "Beethovenstraße",
@@ -2827,6 +2836,7 @@
    "bezug": 3263,
    "haupt": 831.5,
    "neben": 0,
+   "unklar": 0,
    "grzHaupt": 0.2548268464603126,
    "grzMitNeben": 0.2548268464603126,
    "gfz": null,
