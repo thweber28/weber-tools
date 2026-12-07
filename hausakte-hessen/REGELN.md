@@ -7,3 +7,6 @@
 ## B-Plan-Werte per OCR (Entscheidung 2026-12-07)
 - GRZ/GFZ aus Bebauungsplänen werden im Skript per OCR (Tesseract, Sprache deu) aus den Plan-PDFs gelesen. Das ist eine bewusste Ausnahme von „ohne zusätzliche Pakete“: Tesseract und pdftoppm (poppler-utils) sind externe Programme, keine npm-/pip-Pakete. Fehlen sie, läuft die Akte ohne OCR und vermerkt das.
 - Machbarkeitstest Künzell (Weyherser Weg 44): Plan 2017 (2. Änderung „Beim Kreuz“) per OCR lesbar (GRZ 0,4; GFZ 0,4 bei 1-geschossiger, 0,7 bei 2-geschossiger Bauweise; Hinweis „Die Ergänzungen gelten nur für den neuen Geltungsbereich“). Plan 1968 (Scan): OCR unbrauchbar.
+
+## Euro-Regel: Ausnahme Bodenrichtwert (Entscheidung 2026-12-07)
+- Euro-Zahlen sind ausschließlich für den Bodenrichtwert (BORIS Hessen, € je m², mit Stichtag, Zone und Lizenz dl-de/zero-2-0) erlaubt. Alle anderen Euro-Zahlen bleiben verboten; die Wortverbote (Gutachten, Verkehrswert, hochwasserfrei, sicher) gelten unverändert.
