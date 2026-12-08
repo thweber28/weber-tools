@@ -1,33 +1,32 @@
 <p>Hallo Carmen,</p>
 
-<p>die Hausakte zum Weyherser Weg 44 in Künzell kannst du jetzt als eigene App auf deinem Rechner installieren – mit eigenem Fenster und Symbol, ohne jedes Mal den Chat suchen zu müssen. So geht’s:</p>
+<p>auf meinem Rechner gibt es jetzt die App <b>„Hausakte Hessen“</b>. Du tippst eine Adresse ein und bekommst die Hausakte – ohne Chat und ohne Skill-Aufruf.</p>
 
-<h3>Vorher (einmalig)</h3>
+<h3>Einmalig einrichten (falls noch nicht geschehen)</h3>
 <ol>
-<li><b>Claude-Desktop-App</b> für Windows bzw. Mac installieren, falls noch nicht vorhanden: <a href="https://claude.ai/download">claude.ai/download</a>. Danach mit deinem Claude-Konto anmelden.</li>
-<li>Ich habe dir die Hausakte in claude.ai freigegeben. Der Link: <a href="https://claude.ai/artifact/NLdA5HEKeFretvhzn5izSC">https://claude.ai/artifact/NLdA5HEKeFretvhzn5izSC</a></li>
+<li>In der <b>Claude-Desktop-App</b> (nicht im Browser) diesen Link öffnen: <a href="https://claude.ai/artifact/RzCq6JkmohsXLLxkPYQrN6">https://claude.ai/artifact/RzCq6JkmohsXLLxkPYQrN6</a></li>
+<li>Auf <b>„Als App installieren“</b> klicken und bestätigen.</li>
+<li>In der App auf <b>„Zugriff erlauben“</b> klicken und in Claudes Abfrage zustimmen. Die App braucht das, um das Programm zu starten und die Akten zu speichern. Wurde der Zugriff versehentlich abgelehnt: „Berechtigungen öffnen“ klicken und dort erlauben.</li>
+<li>Meldet die App unter „Einrichtung“ <i>Node.js nicht gefunden</i> oder <i>zu alt</i>: Node.js (LTS) von <a href="https://nodejs.org">nodejs.org</a> installieren und die App neu öffnen.</li>
 </ol>
 
-<h3>Installieren – Schritt für Schritt</h3>
+<h3>Akte erzeugen</h3>
 <ol>
-<li>Die <b>Claude-Desktop-App</b> öffnen (nicht den Browser – im Browser lässt sich nichts installieren).</li>
-<li>Darin die Hausakte öffnen (Link oben) – im Hauptfenster der Desktop-App, nicht in einem abgelösten Extra-Fenster. Öffnet sich der Link im Browser, die Seite stattdessen in der Desktop-App aufrufen.</li>
-<li>Unter der Adresse oben auf der Seite erscheint der blaue Knopf <b>„Als App installieren“</b>. Alternativ im Menü der Seite den Punkt zum Installieren als App wählen.</li>
-<li>Claude zeigt ein Fenster mit dem Namen der App („Hausakte – Weyherser Weg 44, Künzell“). <b>Bestätigen.</b> Während der Installation kann Claude die Ansicht mit der Seite schließen.</li>
-<li>Fertig. Die App hat ein eigenes Fenster und ein blaues Haus-Symbol. Öffnen kannst du sie auch jederzeit über den Knopf „Als App öffnen“, der jetzt auf der Seite in Claude steht.</li>
+<li>App „Hausakte Hessen“ öffnen.</li>
+<li>Adresse als <b>„Straße Nr, PLZ Ort“</b> eintippen, z. B. „Weyherser Weg 44, 36093 Künzell“.</li>
+<li>Optional: <b>Projektnummer</b>; unter „Werte aus Plan und Ortstermin“ die <b>Geschosse</b> vom Ortstermin sowie GRZ/GFZ, wenn du sie selbst in der Planzeichnung abgelesen hast.</li>
+<li><b>„Akte erzeugen“</b> klicken. Das kann einige Minuten dauern; „Lauf abbrechen“ stoppt ihn.</li>
+<li>Die Akte erscheint rechts als Vorschau. <b>„Im Browser öffnen (zum Drucken/PDF)“</b> – dort drucken oder als PDF speichern.</li>
+<li>Mit Projektnummer erscheint der Knopf <b>„Als Hausakte_&lt;Nr&gt;.html im Projektordner ablegen“</b> bzw. „… ersetzen“, wenn dort schon eine liegt (S:\Projekte\&lt;Nr&gt;\Wertermittlung – nur unter Windows und nur, wenn der Ordner existiert).</li>
 </ol>
-
-<h3>In der App</h3>
-<ul>
-<li>Oben gibt es den Knopf <b>„Drucken / als PDF speichern“</b> – damit legst du die Akte z. B. als PDF unter S:\Projekte\&lt;Projektnummer&gt;\Wertermittlung ab.</li>
-<li>Die App greift nicht auf deine Dateien oder Programme zu.</li>
-</ul>
+<p>Alle Akten bleiben zusätzlich im Ordner <b>Hausakte\Akten</b> im Benutzerordner und stehen in der Liste „Bisherige Akten“.</p>
 
 <h3>Gut zu wissen</h3>
 <ul>
-<li>Die App zeigt <b>nur diese eine Akte</b> (Künzell, Datenstand 07.12.2026). Für andere Adressen erzeugst du die Akte wie gehabt mit dem Skill „hausakte-hessen“.</li>
-<li>Das Solar-Kataster ist enthalten. Es hat keine offene Lizenz – die Solarwerte also nicht an Auftraggeber weitergeben und nicht ins Gutachten übernehmen.</li>
-<li>Erscheint der Knopf „Als App installieren“ nicht, ist die Seite vermutlich im Browser statt in der Desktop-App geöffnet, du bist abgemeldet, oder die Desktop-App ist veraltet – dann anmelden bzw. aktualisieren und neu starten. Sind Desktop-Apps für dein Konto nicht freigeschaltet, geht die Installation nicht; dann sag mir Bescheid.</li>
+<li>Das <b>Solar-Kataster</b> ist immer drin (keine offene Lizenz – nicht an Auftraggeber, nicht ins Gutachten). Den Haken „ohne Solar-Kataster“ setzen, wenn eine Fassung an Auftraggeber oder andere Dritte geht.</li>
+<li>GRZ/GFZ aus der Texterkennung sind <b>ungeprüft</b> – immer in der Planzeichnung kontrollieren. Steht unter „Einrichtung“ <i>Texterkennung unvollständig</i>, enthält die Akte keine GRZ/GFZ aus dem Plan.</li>
+<li>Bebauungspläne gibt es nur für den Landkreis Fulda, den Vogelsbergkreis und Gemeinden mit offenem Dienst; sonst steht „kein Eintrag“.</li>
+<li>Bei „Abbruch“ steht der Grund im Status, Details unter „Protokoll“ – dann gib mir Bescheid.</li>
 </ul>
 
 <p>Viele Grüße</p>
