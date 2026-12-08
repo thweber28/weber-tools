@@ -19,3 +19,8 @@
 ## Solar-Kataster für Carmen (Korrektur 2026-12-07)
 - Carmen gehört zum Büro und ist keine Dritte. Akten und Mails für sie immer **mit** Solar-Kataster, auch die Ablagekopie unter S:\Projekte\<Nr>\Wertermittlung.
 - `--ohne-solar` nur für Fassungen, die an Auftraggeber oder andere Dritte gehen (keine offene Lizenz).
+
+## Desktop-App „Hausakte Hessen“ (2026-12-08)
+- Carmen bedient die App am Rechner des Inhabers (dessen Claude-Konto); kein Teilen nötig. Artefakt: https://claude.ai/artifact/RzCq6JkmohsXLLxkPYQrN6 (privat, `full-access`).
+- Die App bettet hausakte.mjs ein. Nach jeder Änderung am Skript: `app/bauen.sh` ausführen und app/hausakte-app.html neu veröffentlichen, sonst läuft in der App der alte Programmstand (Anzeige im Kopf: Datum · sha256-Präfix).
+- Akten landen unter ~/Hausakte/Akten/<Datum>_<Uhrzeit>_<Adresse>.html; Projektablage nach S:\Projekte\<Nr>\Wertermittlung nur per Klick und nur, wenn der Ordner existiert.
