@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausakte Hessen</title>
+<meta name="claude:search" content="Desktop-App, die zu einer eingegebenen Adresse in Hessen eine Hausakte aus offenen Geodaten erzeugt. Man tippt Straße, Hausnummer, PLZ und Ort ein, startet die Erzeugung und sieht Protokoll, Vorschau und die Liste bisheriger Akten. Schlichtes Formular mit Statuszeile, ähnlich einem Grundbuch- oder Liegenschaftsabruf.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<style>
+/* VOICE: nüchternes Arbeitswerkzeug eines Sachverständigenbüros, ruhig und präzise
+   IDEA: ein Auskunftsantrag beim Katasteramt – Formular oben, Bescheid darunter
+   PICTURE: das Formular selbst und darunter die erzeugte Akte als Vorschau
+   COLOUR and TYPE: Weiß, Tintenschwarz, Katasterblau #0b5394; Source Sans 3
+   LAYOUT: eine Spalte Formular + Protokoll links, Vorschau/Liste rechts; unter 900px gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#1b1f24,#e6e9ec);--mute:light-dark(#5b6570,#9aa5b0);--line:light-dark(#d9dee3,#2a323b);--pane:light-dark(#f5f7f9,#161d24);--acc:light-dark(#0b5394,#6aa6e0);--accInk:light-dark(#ffffff,#0f1419);--warn:light-dark(#9a3b00,#ffb37a);--ok:light-dark(#1d6b3a,#7fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 14px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:28px;line-height:1.1;margin:0}h2{font-size:17px;margin:0 0 10px}
+.m{color:var(--mute);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;padding:20px max(4vw,16px) 40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label span{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=number]{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:20px;height:20px;margin-top:2px}
+details{border:1px solid var(--line);border-radius:6px;padding:8px 12px}summary{cursor:pointer;font-size:14px;font-weight:600;min-height:28px}
+details[open]>div{display:grid;gap:12px;margin-top:10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+button.haupt{background:var(--acc);color:var(--accInk);font-weight:600;font-size:16px}
+button:disabled{opacity:.55;cursor:default}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+#status{padding:10px 12px;border-radius:6px;background:var(--pane);font-size:14px;min-height:44px}
+#status.fehler{color:var(--warn)}#status.ok{color:var(--ok)}
+pre{background:var(--pane);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.45;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.pane{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:12px;align-content:start}
+iframe{width:100%;height:min(70vh,760px);border:1px solid var(--line);border-radius:6px;background:#fff}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
+li button{min-height:36px;padding:5px 10px;font-size:14px}
+.leer{color:var(--mute);font-style:italic;font-size:14px}
+#gate{padding:40px max(4vw,16px);display:grid;gap:12px;max-width:640px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Hausakte Hessen</h1><span class="m">Hausakte zu Adressen in Hessen aus offenen Geodaten · Programmstand __SKRIPT_STAND__</span></header>
+
+<section id="gate">
+  <p id="gateText">Lädt …</p>
+  <div class="knoepfe" id="gateKnoepfe"></div>
+</section>
+
+<main id="app" hidden>
+  <section>
+    <form id="f" autocomplete="off">
+      <label>Adresse <span>Straße Nr, PLZ Ort – z. B. Weyherser Weg 44, 36093 Künzell</span>
+        <input type="text" id="adr" required maxlength="160" placeholder="Straße Nr, PLZ Ort"></label>
+      <label>Projektnummer <span>optional – für die Ablage unter S:\Projekte\&lt;Nr&gt;\Wertermittlung</span>
+        <input type="text" id="nr" maxlength="40" placeholder="z. B. 26131"></label>
+      <details><summary>Werte aus Plan und Ortstermin (optional)</summary><div>
+        <div class="reihe">
+          <label>Geschosse<input type="number" id="gs" min="1" max="30" step="1" inputmode="numeric"></label>
+          <label>GRZ<input type="text" id="grz" maxlength="5" placeholder="0,4" inputmode="decimal"></label>
+          <label>GFZ<input type="text" id="gfz" maxlength="5" placeholder="0,7" inputmode="decimal"></label>
+        </div>
+        <span class="m">GRZ/GFZ nur eintragen, wenn selbst in der Planzeichnung abgelesen – sie ersetzen dann die OCR-Lesung („vom Nutzer eingetragen“).</span>
+      </div></details>
+      <label class="check"><input type="checkbox" id="os"> <span>ohne Solar-Kataster – nur für eine Fassung, die an Auftraggeber oder andere Dritte geht</span></label>
+      <button class="haupt" id="los" type="submit">Akte erzeugen</button>
+      <button type="button" id="stopp" hidden>Lauf abbrechen</button>
+    </form>
+    <h2 style="margin-top:20px">Status</h2>
+    <div id="status">Bereit.</div>
+    <details style="margin-top:10px"><summary>Protokoll</summary><pre id="log"></pre></details>
+    <h2 style="margin-top:20px">Einrichtung</h2>
+    <div id="setup" class="m">Noch nicht geprüft.</div>
+  </section>
+
+  <section class="pane">
+    <div id="ergebnis" hidden>
+      <h2 id="ergTitel">Ergebnis</h2>
+      <p class="m" id="ergPfad"></p>
+      <div class="knoepfe">
+        <button type="button" id="bOeffnen">Im Browser öffnen (zum Drucken/PDF)</button>
+        <button type="button" id="bOrdner">Im Ordner zeigen</button>
+        <button type="button" id="bProjekt" hidden></button>
+      </div>
+      <p class="m" id="projektHinweis"></p>
+      <iframe id="vorschau" title="Vorschau der Hausakte" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+    <div>
+      <h2>Bisherige Akten</h2>
+      <ul id="liste"><li class="leer">Noch keine Akten.</li></ul>
+    </div>
+  </section>
+</main>
+
+<script id="skript" type="text/plain">__SKRIPT_B64__</script>
+<script type="module">
+{
+const $ = (id) => document.getElementById(id);
+const gateText = $('gateText'), gateK = $('gateKnoepfe');
+let d = null, win = false, mac = false, HOME = '', BASIS = '', PROG = '', AKTEN = '', NODE = null, laeuft = false, aktuell = null;
+
+const knopf = (box, text, fn, haupt) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (haupt) b.className = 'haupt'; b.onclick = fn; box.appendChild(b); return b; };
+const status = (t, art) => { const s = $('status'); s.textContent = t; s.className = art || ''; };
+const log = (t) => { const p = $('log'); p.textContent += t; p.scrollTop = p.scrollHeight; };
+const pfad = (...t) => { const j = t.join('/'); const unc = j.startsWith('//'); return (unc ? '/' : '') + j.replace(/\/+/g, '/'); };
+const zeigPfad = (p) => (win ? p.replace(/\//g, '\\') : p);
+const icon = () => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#0b5394'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(128, 46); g.lineTo(214, 120); g.lineTo(42, 120); g.closePath(); g.fill(); g.fillRect(66, 120, 124, 92); g.fillStyle = '#0b5394'; g.fillRect(84, 140, 88, 8); g.fillRect(84, 160, 88, 8); g.fillRect(84, 180, 60, 8); return c.toDataURL('image/png'); };
+
+// Prozess ohne Shell starten; Ausgabe sammeln (und optional live weitergeben)
+const dec = new TextDecoder();
+const txt = (c) => (typeof c === 'string' ? c : dec.decode(c));
+let kind = null;
+const lauf = (cmd, args, opt = {}, live, merke) => new Promise((ok) => {
+  let out = '', err = '';
+  const p = d.childProcess.spawn(cmd, args, opt);
+  if (merke) kind = p;
+  p.stdout.on('data', (c) => { c = txt(c); out += c; live && live(c); });
+  p.stderr.on('data', (c) => { c = txt(c); err += c; live && live(c); });
+  p.on('error', (e) => ok({ code: -1, out, err: err + String(e && e.message || e) }));
+  p.on('close', (code, signal) => setTimeout(() => ok({ code, signal, out, err }), 50));
+});
+// Auf dem Mac haben Programme aus dem Dock nicht den PATH der Anmelde-Shell: über zsh -lc starten, Argumente positionsgebunden (keine Einsetzung in den Befehl)
+const starte = (prog, args, opt, live, merke) => mac ? lauf('/bin/zsh', ['-lc', 'exec "$0" "$@"', prog, ...args], opt, live, merke) : lauf(prog, args, opt, live, merke);
+const gefunden = (r) => r.code !== -1 && r.code !== 127 && r.code !== 9009 && !/ENOENT|command not found|not found|nicht gefunden|nicht erkannt/i.test(r.err);
+
+async function findeNode() {
+  const kand = win ? ['node.exe', 'C:/Program Files/nodejs/node.exe', pfad(HOME, 'AppData/Local/Programs/nodejs/node.exe'), pfad(HOME, 'AppData/Local/Volta/bin/node.exe')]
+    : mac ? ['node', '/opt/homebrew/bin/node', '/usr/local/bin/node', pfad(HOME, '.volta/bin/node')] : ['node', '/usr/bin/node', '/usr/local/bin/node', pfad(HOME, '.volta/bin/node')];
+  for (const k of kand) {
+    const r = await starte(k, ['--version']);
+    const m = /^v(\d+)\.\d+\.\d+\s*$/m.exec(r.out || '');
+    if (r.code === 0 && m) return { prog: k, version: m[0].trim(), major: Number(m[1]) };
+  }
+  return null;
+}
+
+async function pruefeEinrichtung() {
+  const s = $('setup'); s.textContent = 'Prüfe …';
+  const n = await findeNode();
+  const pd = gefunden(await starte('pdftoppm', ['-v']));
+  const tl = await starte('tesseract', ['--list-langs']);
+  const te = gefunden(tl), deu = te && /^deu\s*$/m.test(tl.out + tl.err);
+  NODE = n && n.major >= 20 ? n.prog : null;
+  const zeilen = [];
+  zeilen.push(n ? (n.major >= 20 ? `✓ Node.js ${n.version}` : `✗ Node.js ${n.version} ist zu alt – Version 20 oder neuer nötig (nodejs.org).`) : '✗ Node.js nicht gefunden – bitte von nodejs.org (LTS) installieren und die App neu öffnen.');
+  zeilen.push(pd && deu ? '✓ Texterkennung (pdftoppm, tesseract mit Deutsch) vorhanden'
+    : `○ Texterkennung unvollständig (${!pd ? 'pdftoppm fehlt' : ''}${!pd && !deu ? ', ' : ''}${!te ? 'tesseract fehlt' : !deu ? 'Sprachpaket Deutsch für tesseract fehlt' : ''}) – Akte entsteht trotzdem, nur ohne GRZ/GFZ aus der Planzeichnung.`);
+  zeilen.push(`Ablage: ${zeigPfad(AKTEN)}`);
+  s.textContent = zeilen.join('\n'); s.style.whiteSpace = 'pre-line';
+  $('los').disabled = !NODE;
+  if (!NODE) status('Node.js fehlt – siehe Einrichtung.', 'fehler');
+}
+
+const slug = (t) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'akte';
+const heute = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const zahl = (v, max) => { const t = String(v || '').trim().replace(',', '.'); if (!/^\d(\.\d{1,2})?$/.test(t)) return null; const n = Number(t); return n > 0 && n <= max ? t : null; };
+const jetzt = () => { const t = new Date(); return `${String(t.getHours()).padStart(2, '0')}${String(t.getMinutes()).padStart(2, '0')}`; };
+
+async function erzeugen(ev) {
+  ev.preventDefault();
+  if (laeuft || !NODE) return;
+  const adr = $('adr').value.replace(/^[-\s]+/, '').replace(/\s+/g, ' ').trim();
+  if (!/\d{5}/.test(adr) || adr.length < 8) { status('Bitte die Adresse als „Straße Nr, PLZ Ort“ eingeben (mit fünfstelliger PLZ).', 'fehler'); $('adr').focus(); return; }
+  const nr = $('nr').value.trim();
+  if (nr && (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(nr) || /\.$/.test(nr) || /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(nr))) { status('Projektnummer bitte nur aus Buchstaben, Ziffern, Punkt, Binde- oder Unterstrich (beginnend mit Buchstabe oder Ziffer).', 'fehler'); return; }
+  const args = [pfad(PROG, 'hausakte.mjs')];
+  const gs = $('gs').value.trim(), grz = $('grz').value, gfz = $('gfz').value;
+  if (gs) { if (!/^\d{1,2}$/.test(gs) || Number(gs) < 1 || Number(gs) > 30) { status('Geschosse bitte als ganze Zahl von 1 bis 30.', 'fehler'); return; } args.push('--geschosse', String(Number(gs))); }
+  for (const [n, v, max, bsp] of [['--grz', grz, 1, '0,4 (höchstens 1,0)'], ['--gfz', gfz, 5, '0,7 (höchstens 5,0)']]) { if (String(v).trim()) { const z = zahl(v, max); if (!z) { status(`${n.slice(2).toUpperCase()} bitte als Zahl wie ${bsp} eingeben.`, 'fehler'); return; } args.push(n, z); } }
+  if ($('os').checked) args.push('--ohne-solar');
+  args.push(adr);
+
+  laeuft = true; $('los').disabled = true; $('log').textContent = '';
+  status(`Erzeuge Akte für ${adr} … das kann einige Minuten dauern (Bebauungspläne per Texterkennung).`);
+  $('stopp').hidden = false;
+  const wecker = setTimeout(() => { kind && kind.kill().catch(() => {}); }, 20 * 60 * 1000);
+  try {
+    await d.fs.mkdir(PROG, { recursive: true });
+    await d.fs.mkdir(AKTEN, { recursive: true });
+    await d.fs.writeFile(pfad(PROG, 'hausakte.mjs'), $('skript').textContent.trim(), 'base64');
+    const r = await starte(NODE, args, { cwd: PROG }, log, true);
+    clearTimeout(wecker);
+    if (r.code !== 0) {
+      const letzte = (r.err || r.out).trim().split(/\r?\n/).filter(Boolean).slice(-1)[0] || '';
+      status(r.code === 2 ? 'Akte nicht geschrieben: die Prüfung der Wortregeln hat angeschlagen (siehe Protokoll).' : r.code === null ? 'Lauf abgebrochen.' : `Abbruch (Code ${r.code}): ${letzte.slice(0, 300)}`, 'fehler');
+      return;
+    }
+    const html = await d.fs.readFile(pfad(PROG, 'hausakte.html'), 'utf8');
+    const name = `${heute()}_${jetzt()}_${slug(adr)}${$('os').checked ? '_ohne-Solar' : ''}.html`;
+    const ziel = pfad(AKTEN, name);
+    await d.fs.writeFile(ziel, html, 'utf8');
+    await zeige(ziel, html, adr, nr);
+    status(`Fertig: ${name}`, 'ok');
+    liste();
+  } catch (e) {
+    status(`Fehler: ${e.message}`, 'fehler');
+  } finally { laeuft = false; kind = null; $('stopp').hidden = true; $('los').disabled = !NODE; }
+}
+
+let zeigNr = 0;
+async function zeige(ziel, html, titel, nr) {
+  const meins = ++zeigNr;
+  aktuell = ziel;
+  $('ergebnis').hidden = false;
+  $('ergTitel').textContent = titel;
+  $('ergPfad').textContent = zeigPfad(ziel);
+  $('vorschau').srcdoc = html;
+  const bp = $('bProjekt'), hint = $('projektHinweis');
+  bp.hidden = true; hint.textContent = '';
+  if (!nr) { hint.textContent = win ? 'Ablage im Projektordner: Akte mit Projektnummer neu erzeugen.' : ''; return; }
+  if (!win) { hint.textContent = 'Projektablage auf S:\\ gibt es nur unter Windows.'; return; }
+  const ord = `S:/Projekte/${nr}/Wertermittlung`;
+  const ordDa = await d.fs.exists(ord).catch(() => false);
+  if (meins !== zeigNr) return;
+  if (!ordDa) { hint.textContent = `Ordner ${zeigPfad(ord)} nicht gefunden – nicht abgelegt.`; return; }
+  const datei = pfad(ord, `Hausakte_${nr}.html`);
+  const da = await d.fs.exists(datei).catch(() => false);
+  if (meins !== zeigNr) return;
+  bp.hidden = false;
+  bp.textContent = da ? `Hausakte_${nr}.html im Projektordner ersetzen` : `Als Hausakte_${nr}.html im Projektordner ablegen`;
+  bp.onclick = async () => {
+    try { await d.fs.copyFile(ziel, datei); hint.textContent = `Abgelegt: ${zeigPfad(datei)}`; bp.hidden = true; }
+    catch (e) { hint.textContent = `Ablage fehlgeschlagen: ${e.message}`; }
+  };
+}
+
+async function liste() {
+  const ul = $('liste');
+  let e = [];
+  try { e = (await d.fs.readdir(AKTEN)).filter((x) => x.isFile && x.name.endsWith('.html')).map((x) => x.name).sort().reverse().slice(0, 25); } catch {}
+  ul.textContent = '';
+  if (!e.length) { const li = document.createElement('li'); li.className = 'leer'; li.textContent = 'Noch keine Akten.'; ul.appendChild(li); return; }
+  for (const n of e) {
+    const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = n.replace(/\.html$/, ''); li.appendChild(s);
+    const k = document.createElement('div'); k.className = 'knoepfe';
+    knopf(k, 'Ansehen', async () => { try { const p = pfad(AKTEN, n); await zeige(p, await d.fs.readFile(p, 'utf8'), n.replace(/\.html$/, ''), ''); } catch (x) { status(`Akte nicht lesbar: ${x.message}`, 'fehler'); } });
+    knopf(k, 'Im Browser', () => d.shell.openPath(zeigPfad(pfad(AKTEN, n))).catch((x) => status(x.message, 'fehler')));
+    li.appendChild(k); ul.appendChild(li);
+  }
+}
+
+async function bereit() {
+  $('gate').hidden = true; $('app').hidden = false;
+  const info = await d.os.info();
+  HOME = info.homedir.replace(/\\/g, '/'); win = info.platform === 'win32'; mac = info.platform === 'darwin';
+  BASIS = pfad(HOME, 'Hausakte'); PROG = pfad(BASIS, 'programm'); AKTEN = pfad(BASIS, 'Akten');
+  $('f').addEventListener('submit', erzeugen);
+  $('stopp').onclick = () => { kind && kind.kill().catch(() => {}); };
+  $('bOeffnen').onclick = () => aktuell && d.shell.openPath(zeigPfad(aktuell)).catch((e) => status(e.message, 'fehler'));
+  $('bOrdner').onclick = () => aktuell && d.shell.showItemInFolder(zeigPfad(aktuell)).catch((e) => status(e.message, 'fehler'));
+  $('adr').focus();
+  await pruefeEinrichtung();
+  liste();
+}
+
+async function start() {
+  d = window.claude ? await window.claude.use('desktop').catch(() => null) : null;
+  if (!d) { gateText.textContent = 'Diese App läuft nur in der Claude-Desktop-App (angemeldet). Bitte dort öffnen und installieren.'; return; }
+  if (!d.fs) {
+    const zeigeInstall = (s) => {
+      gateK.textContent = '';
+      if (s === 'installed' && d.install.open) { gateText.textContent = 'Die App ist installiert.'; knopf(gateK, 'App öffnen', () => d.install.open().then(zeigeInstall, console.error), true); }
+      else if (s === 'available' || s === 'cancelled') { gateText.textContent = 'Diese Seite erzeugt Hausakten auf diesem Rechner und läuft deshalb nur als installierte App.'; knopf(gateK, 'Als App installieren', () => d.install.request().then((r) => r === 'installed' ? d.install.state().then(zeigeInstall) : zeigeInstall(r), console.error), true); }
+      else if (s === 'opened') { gateText.textContent = 'Die App ist geöffnet.'; }
+      else gateText.textContent = 'Diese Seite läuft nur als installierte App: bitte in der Claude-Desktop-App öffnen und dort installieren.';
+    };
+    zeigeInstall(await d.install.state().catch(() => 'unavailable'));
+    return;
+  }
+  try { d.app?.dock?.setIcon?.(icon())?.catch?.(() => {}); } catch {}
+  const st = await d.permissions.state('full-access').catch(() => 'unavailable');
+  if (st === 'granted') return bereit();
+  if (st === 'denied') { gateText.textContent = 'Der Zugriff auf diesen Rechner wurde abgelehnt. Ohne ihn kann die App kein Programm starten und keine Akte speichern.'; knopf(gateK, 'Berechtigungen öffnen', () => d.permissions.manage().then(() => location.reload()), true); return; }
+  if (st === 'unavailable') { gateText.textContent = 'Der Zugriff auf diesen Rechner steht hier nicht zur Verfügung (z. B. noch nicht angemeldet oder andere Organisation gewählt). Bitte kurz warten und neu laden.'; knopf(gateK, 'Neu laden', () => location.reload(), true); return; }
+  gateText.textContent = 'Die App startet auf diesem Rechner das Programm „hausakte.mjs“ (Node.js) und speichert die Akten im Ordner „Hausakte“ in deinem Benutzerordner. Dafür braucht sie vollen Zugriff auf diesen Rechner (Programme starten, Dateien schreiben); genutzt wird er nur für diese beiden Zwecke. Claude fragt einmalig nach deiner Erlaubnis.';
+  knopf(gateK, 'Zugriff erlauben', async () => {
+    const r = await d.permissions.request(['full-access']).catch((e) => ({ 'full-access': 'err:' + e.message }));
+    if (r['full-access'] === 'granted') bereit(); else gateText.textContent = 'Ohne Zugriff kann die App keine Akte erzeugen.';
+  }, true);
+}
+start();
+}
+</script>
+</body>
+</html>
